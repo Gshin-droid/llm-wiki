@@ -342,7 +342,7 @@
     <div class="updated">
       <div class="pulse-row"><span class="pulse-dot"></span><span>автопополнение активно</span></div>
       <!-- DASHBOARD:UPDATED-LINE — обнови на дату сегодняшнего запуска и дату следующего (рутина «хвосты» ходит ежедневно в 08:00 по Алматы) -->
-      <div class="mono">обновлено 2026-11-28 (2 записи) · след. запуск 08:00 (11.29)</div>
+      <div class="mono">обновлено 2026-11-29 (2 записи) · след. запуск 08:00 (11.30)</div>
     </div>
   </header>
 
@@ -358,27 +358,26 @@
   <section>
     <div class="section-head">
       <h2>Новости за последние сутки</h2>
-      <span class="section-note">2 записи · 11.28 — сводка новостей (California SB 53) и допроверка supabase (рутина «хвосты»)</span>
+      <span class="section-note">2 записи · 11.29 — воскресный прогон рутины «хвосты»: механический проход и сверка с сырьём</span>
     </div>
     <!-- DASHBOARD:NEWS — замени карточки ниже записями из wiki/log.md, появившимися ПОСЛЕ даты в DASHBOARD:UPDATED-LINE (обычно это ровно сегодняшние; если прошлый прогон дашборд не обновил, возьми и пропущенные дни — иначе запись не покажется никогда, так и вышло 08-12). Один .news-card на запись: news-stamp = тип (news/ingest/project/query/decision/lint/config/practice; у записи news ссылка ведёт на страницу сводки wiki/news/novosti-YYYY-MM-DD.md), news-title = заголовок после "|", news-body = 1-2 предложения саммари текста записи, news-links = ссылки на упомянутые [[wiki-страницы]] в формате https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/<категория>/<slug>.md. Если новых записей нет — покажи одну карточку с news-stamp "тихо" и текстом "Сегодня новых материалов не добавлено — не нашлось ничего, что прошло бы порог качества." Обнови section-note (число записей и даты). Похожие по сути записи (формализация старых решений, дубли инбокса) можно объединять в одну карточку — дашборд читают глазами, не парсером. -->
     <div class="news-list">
 
       <article class="news-card">
-        <span class="news-stamp">news</span>
-        <div class="news-title">Сводка новостей: California SB 53 (Transparency in Frontier AI Act) — действует с 01.01.2026, в вики раньше не было</div>
-        <div class="news-body">Окно 25–28.11.2026 не дало новых фактов (Claude Code без релизов новее уже разобранного 2.1.332, крупные поставщики без новых моделей). Один пункт взят по правилу действующего регулирования: California SB 53 обязывает крупных разработчиков frontier-моделей (порог &gt;10<sup>26</sup> операций, включая Anthropic) публиковать framework безопасности и transparency-отчёты, сообщать о критических инцидентах в Cal OES, защищать информаторов; штраф до $1 млн. По пересказам нескольких юридических разборов — <code>leginfo.legislature.ca.gov</code> недостижим из этого окружения.</div>
+        <span class="news-stamp">lint</span>
+        <div class="news-title">Механический проход: 29 просроченных «Актуально на» (+7), без новых блокировок</div>
+        <div class="news-body">394 страницы, 50 находок, битых ссылок/сирот/страниц вне индекса нет. Две страницы остатка закрылись попутно другими рутинами (<code>supabase</code>, <code>spotify-shunt-plugin</code>); пришло девять новых — семь повторных и два впервые пересёкших порог (<code>agentic-ai-foundation</code>, <code>unsloth</code>). Список занесён в бэклог, не чинился на месте.</div>
         <div class="news-links">
-          <a href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/news/novosti-2026-11-28.md">novosti-2026-11-28</a>
+          <a href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/gaps-backlog.md">gaps-backlog</a>
         </div>
       </article>
 
       <article class="news-card">
         <span class="news-stamp">lint</span>
-        <div class="news-title">Допроверка supabase: AI/Vector toolkit раскрыт (pgvector), self-hosting впервые разобран</div>
-        <div class="news-body">Прямой <code>git clone</code> (<code>supabase.com</code> снова недостижим) впервые открыл саму документацию, не только README: AI/Vector toolkit — обычное расширение Postgres <code>pgvector</code>, гайды по векторным колонкам/гибридному поиску/RAG; self-hosting — Docker Compose, &lt;15 минут, минимум 4 ГБ ОЗУ/2 ядра/40 ГБ SSD. Лицензия Apache 2.0 без изменений. Попутно найдено: страница <code>pinecone</code> помечена «не используется», но формат статуса не совпадает с правилом lint-скрипта, снимающим счётчик свежести — пункт в бэклоге.</div>
+        <div class="news-title">Сверка с сырьём: ingest-query-lint — расхождений не найдено</div>
+        <div class="news-body">Старейшая concept-страница вики (ingest 2026-07-07), впервые прошедшая этот процесс. Оба raw-файла (гист Карпати + пересказ видео) прочитаны целиком — все утверждения совпали дословно, включая цитату «10–15 страниц на источник».</div>
         <div class="news-links">
-          <a href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/entities/supabase.md">supabase</a>
-          <a href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/gaps-backlog.md">gaps-backlog</a>
+          <a href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/concepts/ingest-query-lint.md">ingest-query-lint</a>
         </div>
       </article>
 
@@ -480,7 +479,7 @@
         <a class="tree-row" href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/entities/ponytail.md"><span class="tree-name">ponytail</span><span class="tree-desc">плагин «ленивый старший разработчик», тег v5.3.3; 11-24 — на main ещё не выпущенный фикс UTF-8 на границе чанка stdin в хуках</span></a>
         <a class="tree-row" href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/entities/gstack.md"><span class="tree-name">gstack</span><span class="tree-desc">набор Гарри Тана из ~50 скиллов-ролей; не ставим, берём журнал исходящих отправок; 11-25 — журнал хеш-цепочкой («не файрвол»), внешние проверки Codex↔Claude Code двунаправленно, найдены соседние продукты Capy/GBrain</span></a>
         <a class="tree-row" href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/entities/inspo.md"><span class="tree-name">inspo</span><span class="tree-desc">MCP-архив 832 сайтов с DESIGN.md, снятым с кода; кандидат в источник якоря стиля; допроверка 11-26 — версия 0.1.16→0.2.0, облегчённый профиль INSPO_PROFILE=lite (9 тулов из 15)</span></a>
-        <a class="tree-row" href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/entities/spotify-shunt-plugin.md"><span class="tree-name">spotify-shunt-plugin</span><span class="tree-desc">плагин Spotify: чтение больших файлов — дешёвой модели; не ставим; допроверка 11-27 — код не менялся с 08-14, хук защищает только bulk-reader, не code-writer</span><span class="badge-new">обновлено</span></a>
+        <a class="tree-row" href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/entities/spotify-shunt-plugin.md"><span class="tree-name">spotify-shunt-plugin</span><span class="tree-desc">плагин Spotify: чтение больших файлов — дешёвой модели; не ставим; допроверка 11-27 — код не менялся с 08-14, хук защищает только bulk-reader, не code-writer</span></a>
         <a class="tree-row" href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/entities/lee-robinson.md"><span class="tree-name">lee-robinson</span><span class="tree-desc">автор лекции о постоянно работающих агентах</span></a>
         <a class="tree-row" href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/entities/gigaam.md"><span class="tree-name">gigaam</span><span class="tree-desc">открытые акустические модели Sber для русской речи (MIT); официальная таблица WER против Whisper (9.1%/8.3% против 21.0%), диаризации не делает; 11-02 — рядом VoiceStudio (использует whisper.cpp, не GigaAM)</span></a>
         <a class="tree-row" href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/entities/whisperx.md"><span class="tree-name">whisperx</span><span class="tree-desc">обёртка над Whisper: батчи, word-level alignment, разделение по говорящим через pyannote (BSD-2-Clause); сам автор — «diarization is far from perfect»</span></a>
@@ -495,7 +494,7 @@
       <summary><span class="drawer-label">Concepts</span><span class="drawer-desc">идеи, модели, принципы</span><span class="drawer-count">48</span></summary>
       <div class="tree-rows">
         <a class="tree-row" href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/concepts/persistent-wiki-pattern.md"><span class="tree-name">persistent-wiki-pattern</span><span class="tree-desc">вики вместо RAG: накопление знаний вместо повторного извлечения; 10-06 — Google Open Knowledge Format формализует ту же архитектуру независимо</span></a>
-        <a class="tree-row" href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/concepts/ingest-query-lint.md"><span class="tree-name">ingest-query-lint</span><span class="tree-desc">пять операций ведения вики (Ingest/Query/Project/Practice/Lint)</span></a>
+        <a class="tree-row" href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/concepts/ingest-query-lint.md"><span class="tree-name">ingest-query-lint</span><span class="tree-desc">пять операций ведения вики (Ingest/Query/Project/Practice/Lint)</span><span class="badge-new">обновлено</span></a>
         <a class="tree-row" href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/concepts/llm-coding-guidelines.md"><span class="tree-name">llm-coding-guidelines</span><span class="tree-desc">четыре принципа Карпати против типичных ошибок LLM в коде</span></a>
         <a class="tree-row" href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/concepts/hybrid-memory-architecture.md"><span class="tree-name">hybrid-memory-architecture</span><span class="tree-desc">4-элементная архитектура: CLAUDE.md + Obsidian + Pinecone + NotebookLM</span></a>
         <a class="tree-row" href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/concepts/one-vault-one-project-rule.md"><span class="tree-name">one-vault-one-project-rule</span><span class="tree-desc">не смешивать темы в одном vault'е</span></a>
@@ -708,7 +707,7 @@
         <a class="tree-row" href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/sources/nabory-skillov-ponytail-gstack.md"><span class="tree-name">nabory-skillov-ponytail-gstack</span><span class="tree-desc">наводка о наборах скиллов сверена с README и со своей установкой</span></a>
         <a class="tree-row" href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/sources/codex-auto-review.md"><span class="tree-name">codex-auto-review</span><span class="tree-desc">агент-проверяющий на границе песочницы Codex: переносимые механизмы; свои широкие разрешения сужены</span></a>
         <a class="tree-row" href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/sources/inspo-mcp.md"><span class="tree-name">inspo-mcp</span><span class="tree-desc">анонс Inspo сверен с README; подключать позже вручную; допроверка 11-26 — SSRF-ограничения и отсутствие логирования IP/запроса подтверждены дословно</span></a>
-        <a class="tree-row" href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/sources/spotify-shunt.md"><span class="tree-name">spotify-shunt</span><span class="tree-desc">три чужих замера и свой: делегирование чтения отложено; допроверка 11-27 — код не менялся с 08-14</span><span class="badge-new">обновлено</span></a>
+        <a class="tree-row" href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/sources/spotify-shunt.md"><span class="tree-name">spotify-shunt</span><span class="tree-desc">три чужих замера и свой: делегирование чтения отложено; допроверка 11-27 — код не менялся с 08-14</span></a>
         <a class="tree-row" href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/sources/claude-plugin-eval.md"><span class="tree-name">claude-plugin-eval</span><span class="tree-desc">встроенный замер скиллов: проба на своём, проверка проверки</span></a>
         <a class="tree-row" href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/sources/anthropic-redesigning-source-control.md"><span class="tree-name">anthropic-redesigning-source-control</span><span class="tree-desc">официальный пост Anthropic: собственная система контроля версий (Scion) на масштабе 30 000 слияний/день; ревью по намерению, superfan-агенты, агент чинит конфликт быстрее человека</span></a>
         <a class="tree-row" href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/sources/claude-agent-observability-platform.md"><span class="tree-name">claude-agent-observability-platform</span><span class="tree-desc">официальный пост Claude Platform: трассировка агента через OpenTelemetry (публичная бета), три категории применения, клиентские примеры с цифрами</span></a>
