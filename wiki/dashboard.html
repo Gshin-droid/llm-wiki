@@ -342,7 +342,7 @@
     <div class="updated">
       <div class="pulse-row"><span class="pulse-dot"></span><span>автопополнение активно</span></div>
       <!-- DASHBOARD:UPDATED-LINE — обнови на дату сегодняшнего запуска и дату следующего (рутина «хвосты» ходит ежедневно в 08:00 по Алматы) -->
-      <div class="mono">обновлено 2026-11-29 (2 записи) · след. запуск 08:00 (11.30)</div>
+      <div class="mono">обновлено 2026-11-30 (1 запись) · след. запуск 08:00 (12.01)</div>
     </div>
   </header>
 
@@ -358,26 +358,18 @@
   <section>
     <div class="section-head">
       <h2>Новости за последние сутки</h2>
-      <span class="section-note">2 записи · 11.29 — воскресный прогон рутины «хвосты»: механический проход и сверка с сырьём</span>
+      <span class="section-note">1 запись · 11.30 — ежедневный процесс закрытия пробелов: допроверка agentic-ai-foundation</span>
     </div>
     <!-- DASHBOARD:NEWS — замени карточки ниже записями из wiki/log.md, появившимися ПОСЛЕ даты в DASHBOARD:UPDATED-LINE (обычно это ровно сегодняшние; если прошлый прогон дашборд не обновил, возьми и пропущенные дни — иначе запись не покажется никогда, так и вышло 08-12). Один .news-card на запись: news-stamp = тип (news/ingest/project/query/decision/lint/config/practice; у записи news ссылка ведёт на страницу сводки wiki/news/novosti-YYYY-MM-DD.md), news-title = заголовок после "|", news-body = 1-2 предложения саммари текста записи, news-links = ссылки на упомянутые [[wiki-страницы]] в формате https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/<категория>/<slug>.md. Если новых записей нет — покажи одну карточку с news-stamp "тихо" и текстом "Сегодня новых материалов не добавлено — не нашлось ничего, что прошло бы порог качества." Обнови section-note (число записей и даты). Похожие по сути записи (формализация старых решений, дубли инбокса) можно объединять в одну карточку — дашборд читают глазами, не парсером. -->
     <div class="news-list">
 
       <article class="news-card">
         <span class="news-stamp">lint</span>
-        <div class="news-title">Механический проход: 29 просроченных «Актуально на» (+7), без новых блокировок</div>
-        <div class="news-body">394 страницы, 50 находок, битых ссылок/сирот/страниц вне индекса нет. Две страницы остатка закрылись попутно другими рутинами (<code>supabase</code>, <code>spotify-shunt-plugin</code>); пришло девять новых — семь повторных и два впервые пересёкших порог (<code>agentic-ai-foundation</code>, <code>unsloth</code>). Список занесён в бэклог, не чинился на месте.</div>
+        <div class="news-title">Допроверка agentic-ai-foundation: основание 09.12.2025, governance Agent Skills по первоисточнику</div>
+        <div class="news-body">Официальные <code>linuxfoundation.org</code>/<code>aaif.io</code>/<code>agentskills.io</code> недостижимы — запасной первоисточник <code>github.com/agentskills/agentskills</code> раскрыл TSC проекта Agent Skills (Lead Maintainers Mahesh Murag/David Soria Parra + 5 Core Maintainers). Дата и состав основания AAIF (MCP/goose/AGENTS.md, 09.12.2025) — по совпадению нескольких независимых пересказов.</div>
         <div class="news-links">
-          <a href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/gaps-backlog.md">gaps-backlog</a>
-        </div>
-      </article>
-
-      <article class="news-card">
-        <span class="news-stamp">lint</span>
-        <div class="news-title">Сверка с сырьём: ingest-query-lint — расхождений не найдено</div>
-        <div class="news-body">Старейшая concept-страница вики (ingest 2026-07-07), впервые прошедшая этот процесс. Оба raw-файла (гист Карпати + пересказ видео) прочитаны целиком — все утверждения совпали дословно, включая цитату «10–15 страниц на источник».</div>
-        <div class="news-links">
-          <a href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/concepts/ingest-query-lint.md">ingest-query-lint</a>
+          <a href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/entities/agentic-ai-foundation.md">agentic-ai-foundation</a>
+          <a href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/sources/claude-skills-agentic-ai-foundation.md">claude-skills-agentic-ai-foundation</a>
         </div>
       </article>
 
@@ -397,7 +389,7 @@
     </div>
 
     <details class="drawer">
-      <summary><span class="drawer-label">Entities</span><span class="drawer-desc">люди, компании, инструменты</span><span class="drawer-count">88</span></summary>
+      <summary><span class="drawer-label">Entities</span><span class="drawer-desc">люди, компании, инструменты</span><span class="drawer-count">89</span></summary>
       <div class="tree-rows">
         <a class="tree-row" href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/entities/andrej-karpathy.md"><span class="tree-name">andrej-karpathy</span><span class="tree-desc">автор метода/гиста, лежащего в основе паттерна вики</span></a>
         <a class="tree-row" href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/entities/mitchell-hashimoto.md"><span class="tree-name">mitchell-hashimoto</span><span class="tree-desc">сооснователь HashiCorp, ввёл термин «харнес-инжиниринг» и принцип структурно невозможной ошибки</span></a>
@@ -417,7 +409,7 @@
         <a class="tree-row" href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/entities/geekneural.md"><span class="tree-name">geekneural</span><span class="tree-desc">Telegram-канал, наводка на Sepia; при сверке с репозиторием три расхождения — брать наводкой, не фактом; 11-02 — третий случай той же неточности на VoiceStudio (числа моделей не подтверждены)</span></a>
         <a class="tree-row" href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/entities/planning-with-files.md"><span class="tree-name">planning-with-files</span><span class="tree-desc">открытый (MIT) скилл персистентного файлового планирования: task_plan/findings/progress на диске, hash attestation, gated mode; независимая реализация Agent-Maintained Handoff, 60+ агентов; 10-12 — допроверка: версия 3.17.0→3.24.0, официальный плагин <code>dsh-planning-with-files</code> для deepseek-harness</span></a>
         <a class="tree-row" href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/entities/claude-skills.md"><span class="tree-name">claude-skills</span><span class="tree-desc">переносимые «умения» для Claude; 11-09 — официальное руководство Claude Platform по авторству скиллов, семь новых приёмов; 11-03 — SEP-2640 в репозитории MCP формально определяет раздачу Agent Skills через MCP-транспорт; 10-25 — стандарт передан в Agentic AI Foundation при Linux Foundation, тот же фонд, куда ушёл MCP; 10-26 — цифра звёзд Sepia в разделе «Экосистема» исправлена на актуальную (~3,0k), раздел «Противоречия» закрыт; 10-28 — дополнение о сворачивании субагентов в основной цикл</span></a>
-        <a class="tree-row" href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/entities/agentic-ai-foundation.md"><span class="tree-name">agentic-ai-foundation</span><span class="tree-desc">фонд при Linux Foundation, держит governance открытых стандартов агентского ИИ (соучредители Anthropic/Block/OpenAI); под ним MCP и, с 10-25, Claude Skills</span></a>
+        <a class="tree-row" href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/entities/agentic-ai-foundation.md"><span class="tree-name">agentic-ai-foundation</span><span class="tree-desc">фонд при Linux Foundation, держит governance открытых стандартов агентского ИИ; основан 09.12.2025 (учредители Anthropic/Block/OpenAI с проектами MCP/goose/AGENTS.md), с 10-25 — Claude Skills; допроверка 11-30 — governance Agent Skills по первоисточнику (TSC, Lead Maintainers Mahesh Murag/David Soria Parra)</span><span class="badge-new">обновлено</span></a>
         <a class="tree-row" href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/entities/claude-cowork.md"><span class="tree-name">claude-cowork</span><span class="tree-desc">режим "агент за компьютером": Desktop, с 08-2026 также web/mobile и боковая панель Claude in Chrome; 10-17 — на Pro/Max уже не бета, на Team/Enterprise бета</span></a>
         <a class="tree-row" href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/entities/supabase.md"><span class="tree-name">supabase</span><span class="tree-desc">Backend-as-a-Service для вайбкодинг-проектов; 11-28 — AI/Vector toolkit раскрыт (pgvector), self-hosting впервые разобран (Docker Compose, &lt;15 мин); 10-16 — сам продукт лицензирован Apache 2.0 (не только компоненты)</span></a>
         <a class="tree-row" href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/entities/openrouter.md"><span class="tree-name">openrouter</span><span class="tree-desc">агрегатор нейросетевых моделей; 11-05 — комиссии (5,5%/5%), BYOK-лимит $25k/мес, лимиты бесплатных моделей, трёхслойная система credit/budget/rate, новая категория моделей «decisions»; допроверка 09-15 — официальный Agent SDK (`callModel()`), официальный MCP-сервер (`mcp.openrouter.ai`), алиасы моделей с тильдой на новейшую версию семейства</span></a>
@@ -487,6 +479,7 @@
         <a class="tree-row" href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/entities/voicestudio.md"><span class="tree-name">voicestudio</span><span class="tree-desc">открытая (AGPL-3.0) локальная студия TTS/ASR: клонирование голоса, дубляж, транскрибация, аудиокниги, 646 языков, ~98.8k★; не ставим; MCP намеренно не управляет микрофоном удалённо</span></a>
         <a class="tree-row" href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/entities/browserskill.md"><span class="tree-name">browserskill</span><span class="tree-desc">открытый (MIT) инструмент Tencent: агент в уже залогиненном браузере, явное заимствование вкладки с возвратом; не ставим, берём логику</span></a>
         <a class="tree-row" href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/entities/hindsight.md"><span class="tree-name">hindsight</span><span class="tree-desc">память агента от Vectorize (MIT, 48,6k★): четыре вида памяти, выводы из фактов, плагин для Claude Code на хуках; у нас не ставится</span></a>
+        <a class="tree-row" href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/entities/cheetah.md"><span class="tree-name">cheetah</span><span class="tree-desc">открытый (Apache-2.0) сервер локального инференса на Rust с упором на малую память (mmap, ярусы видеопамять/ОЗУ/диск); под наблюдением: не ставим (нет GGUF, нет выпусков), ежемесячная сверка — на странице</span></a>
       </div>
     </details>
 
@@ -494,7 +487,7 @@
       <summary><span class="drawer-label">Concepts</span><span class="drawer-desc">идеи, модели, принципы</span><span class="drawer-count">48</span></summary>
       <div class="tree-rows">
         <a class="tree-row" href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/concepts/persistent-wiki-pattern.md"><span class="tree-name">persistent-wiki-pattern</span><span class="tree-desc">вики вместо RAG: накопление знаний вместо повторного извлечения; 10-06 — Google Open Knowledge Format формализует ту же архитектуру независимо</span></a>
-        <a class="tree-row" href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/concepts/ingest-query-lint.md"><span class="tree-name">ingest-query-lint</span><span class="tree-desc">пять операций ведения вики (Ingest/Query/Project/Practice/Lint)</span><span class="badge-new">обновлено</span></a>
+        <a class="tree-row" href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/concepts/ingest-query-lint.md"><span class="tree-name">ingest-query-lint</span><span class="tree-desc">пять операций ведения вики (Ingest/Query/Project/Practice/Lint); Query не ограничен markdown-формой по первоисточнику, Lint разделён на еженедельный механический и ежедневный содержательный ритм</span></a>
         <a class="tree-row" href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/concepts/llm-coding-guidelines.md"><span class="tree-name">llm-coding-guidelines</span><span class="tree-desc">четыре принципа Карпати против типичных ошибок LLM в коде</span></a>
         <a class="tree-row" href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/concepts/hybrid-memory-architecture.md"><span class="tree-name">hybrid-memory-architecture</span><span class="tree-desc">4-элементная архитектура: CLAUDE.md + Obsidian + Pinecone + NotebookLM</span></a>
         <a class="tree-row" href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/concepts/one-vault-one-project-rule.md"><span class="tree-name">one-vault-one-project-rule</span><span class="tree-desc">не смешивать темы в одном vault'е</span></a>
@@ -545,7 +538,7 @@
     </details>
 
     <details class="drawer">
-      <summary><span class="drawer-label">Sources</span><span class="drawer-desc">саммари загруженных источников</span><span class="drawer-count">192</span></summary>
+      <summary><span class="drawer-label">Sources</span><span class="drawer-desc">саммари загруженных источников</span><span class="drawer-count">193</span></summary>
       <div class="tree-rows">
         <a class="tree-row" href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/sources/claude-code-changelog-snapshot-2026-11-22.md"><span class="tree-name">claude-code-changelog-snapshot-2026-11-22</span><span class="tree-desc">changelog Claude Code 2.1.329–2.1.330: scheduled tasks/`/loop` живут до 30 дней вместо 7 (прямая релевантность трём автономным рутинам этой вики), Code Mode по умолчанию не блокирует вызов тула при упавшем PreToolUse-хуке, больше `rm`-команд на чувствительные папки требует подтверждения</span></a>
         <a class="tree-row" href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/sources/user-as-code-executable-memory.md"><span class="tree-name">user-as-code-executable-memory</span><span class="tree-desc">закрыт лид «user as a code» из berezhnitsky-agent-memory-lies: типизированный исполняемый Python поверх append-only лога фактов вместо similarity search, на аналитических запросах 100% против 39–47% F1 обычного припоминания — независимое подтверждение слабости retrieval, уже видной на бенчмарке Zep</span></a>
@@ -739,6 +732,7 @@
         <a class="tree-row" href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/sources/claude-fable-5-2-launch.md"><span class="tree-name">claude-fable-5-2-launch</span><span class="tree-desc">запуск Claude Fable 5.2/Claude Mythos 5.2 (09.11.2026, дефолт семейства Fable, впервые дешевле прежнего поколения — $8/$40 вместо $10/$50) синхронно с Claude Code 2.1.321–2.1.322: одиннадцатый узел bypass-серии, фикс утечки MCP OAuth-секретов, осознанное ослабление проверки модов в auto/bypass</span></a>
         <a class="tree-row" href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/sources/claude-code-code-mode-docs.md"><span class="tree-name">claude-code-code-mode-docs</span><span class="tree-desc">официальная документация Code Mode: как включить (`CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1`), требования (только интерактивный терминал, не cloud-сессии/Agent SDK), когда применять; auto mode-классификатор проверяет весь код целиком, не каждый вызов, и не видит значений, вычисленных во время исполнения</span></a>
         <a class="tree-row" href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/sources/acp-agent-client-protocol.md"><span class="tree-name">acp-agent-client-protocol</span><span class="tree-desc">Agent Client Protocol: клиент запускает агента и решает разрешения на инструменты; адаптер Claude через Agent SDK; проба 18.11 — да: запросы разрешения приходят клиенту, годится пультом «коробки»</span></a>
+        <a class="tree-row" href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/sources/cheetah-rust-low-memory-inference.md"><span class="tree-name">cheetah-rust-low-memory-inference</span><span class="tree-desc">наводка «2 ГБ → 62 МБ» против README: 62 МБ — до прогрева, полная загрузка ~1 ГБ; урок — память мерить на пике генерации, ярусы до диска экономят только у MoE</span></a>
       </div>
     </details>
 
