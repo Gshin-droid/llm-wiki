@@ -5,6 +5,20 @@
 Формат записи:
 `## [YYYY-MM-DD] тип | Название`
 
+## [2026-12-02] lint | допроверка hindsight: плагин для Claude Code retired, заменён единым пакетом на 20+ coding-агентов
+
+Ежедневный процесс закрытия пробелов, второй пункт прогона (после допроверки [[unsloth]] ниже). Шаг 2 того же порядка — следующая никогда не допроверявшаяся по первоисточнику страница остатка воскресного мехпрохода 11-29 (после закрытия `agentic-ai-foundation` 11-30 и `unsloth` сегодня, см. запись ниже).
+
+Прямой `git clone github.com/vectorize-io/hindsight` сработал без ограничений окружения; прочитаны `hindsight-docs/docs-integrations/claude-code.md` и `hindsight-docs/docs-integrations/coding-agents.md`, плюс исходники хуков (`claude-sessionstart-hook.ts`/`claude-hook.ts`/`claude-stop-hook.ts`).
+
+**Главная находка, не формальная сверка даты.** Интеграция `hindsight-integrations/claude-code`, по которой страница была написана при ingest'е (10-12), официально **retired** («no longer maintained and its published package gets no further updates») — заменена пакетом `@vectorize-io/hindsight-coding-agents` (один плагин сразу на 20+ харнессов: Claude Code, Codex CLI, opencode, Cursor CLI, [[deepseek-harness]], [[pi-coding-agent]] и другие). Архитектурный сдвиг — не добавление функции, а замена модели хранения: раньше единый статический банк на все проекты (документация миграции прямо подтверждает это как источник проблемы, не опровергает), теперь один банк памяти на репозиторий, общий для всех установленных на машине агентов. Для Claude Code: 3 хука (не 4 — `SessionEnd` пропал), инструменты переименованы (`hindsight_search_knowledge_pages` → `hindsight_search_pages` и т.п.), новая концепция курируемых «pages». Впервые есть измеренный бенчмарк — AMB sdebench, авторский (Vectorize измеряет свой продукт на стороннем датасете), не независимый: для Claude Code правки-с-исправлением 0.85→0.36/задачу, цена $0.445→$0.338/задачу, точность решения не меняется.
+
+Причина решения «не ставим» №1 из [[hindsight-agentnaya-pamyat]] (пишет в контекст без проверки на каждом сообщении) переподтверждена для нового пакета напрямую по коду хуков; причины 2–4 (лимит подписки, непроверенная версия, лишний слой службы) для новой архитектуры не переподтверждены и не опровергнуты — отдельно не дочитывалось, решение не меняется.
+
+Деталь — [[hindsight]], раздел «Допроверка 2026-12-02» (старое описание плагина помечено «устарело», не удалено). Строка в `wiki/index.md` дополнена. Остаток общего списка «Актуально на» (28 пунктов, свежий `lint_wiki.py`) — `obsidian`, `geo-ai-answer-visibility`, `paragonzone`, `cloudflare-tunnel`, `laya`, `obsidian-web-clipper`, `freecad`, `multica`, `impeccable`, `planning-with-files`, `openjev-verdict-2`, `context7`, `claude-cowork`, `claude-managed-agents`, `mcp-for-beginners`, `mattpocock-skills`, `claude-projects`, `superpowers`, `claude-artifacts`, `claude-skills`, `browserskill`, `gigaam`, `whisperx`, `claude-admin-api`, `sol-pi`, `apache-maka`, `deepseek-harness`, `opencode`.
+
+Безопасность: прочитанные файлы — официальный репозиторий `vectorize-io/hindsight` (прямой `git clone`), документация и исходники хуков, код не выполнялся, инструкций агенту не найдено.
+
 ## [2026-12-02] lint | допроверка unsloth: decision-код AGPL шире одного файла, три продуктовые поверхности (Desktop/Studio/Core), регистрация моделей подтверждена кодом
 
 Ежедневный процесс закрытия пробелов (среда, обычный порядок — проверено по дате, 2026-12-02 — Wednesday, не воскресенье). `python .claude/skills/wiki-ingest/scripts/ingest.py pending` — инбокс пуст. В `wiki/gaps-backlog.md` нет отдельного пункта со статусом «не начато», закрываемого автономно без локальной машины/GPU/решения пользователя/заблокированного домена — взят шаг 2: допроверка по первоисточнику страницы с просроченной «Актуально на» из общего остатка воскресного мехпрохода 11-29. Приоритет — у [[unsloth]], единственной страницы остатка, которая ни разу не проходила допроверку по первоисточнику с момента ingest'а (10-26); `agentic-ai-foundation`, другая такая же страница того же списка, уже закрыта 11-30.
