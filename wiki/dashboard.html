@@ -342,14 +342,14 @@
     <div class="updated">
       <div class="pulse-row"><span class="pulse-dot"></span><span>автопополнение активно</span></div>
       <!-- DASHBOARD:UPDATED-LINE — обнови на дату сегодняшнего запуска и дату следующего (рутина «хвосты» ходит ежедневно в 08:00 по Алматы) -->
-      <div class="mono">обновлено 2026-12-05 (1 запись) · след. запуск 08:00 (12.06)</div>
+      <div class="mono">обновлено 2026-12-06 (2 записи) · след. запуск 08:00 (12.07)</div>
     </div>
   </header>
 
   <!-- DASHBOARD:STATS — пересчитай: страниц = все .md в wiki/{entities,concepts,sources,projects,synthesis} (find wiki/entities -name '*.md' | wc -l и т.д.); "новых за сутки" = число файлов, изменённых/созданных коммитами с сегодняшней датой (git log --since=midnight --name-only --diff-filter=AM -- wiki/) -->
   <div class="stats">
     <div class="stat"><span class="n">353</span><span class="l">страниц</span></div>
-    <div class="stat"><span class="n">1</span><span class="l">обновлено за сутки</span></div>
+    <div class="stat"><span class="n">0</span><span class="l">обновлено за сутки</span></div>
     <div class="stat"><span class="n">89</span><span class="l">entities</span></div>
     <div class="stat"><span class="n">48</span><span class="l">concepts</span></div>
     <div class="stat"><span class="n">197</span><span class="l">sources</span></div>
@@ -358,17 +358,26 @@
   <section>
     <div class="section-head">
       <h2>Новости за последние сутки</h2>
-      <span class="section-note">1 запись · 12.05 — ежедневный процесс закрытия пробелов: допроверка obsidian-web-clipper (флагнута с 10-07) — версия 1.7.1→1.8.6, механизм без изменений, troubleshooting-документ подтверждённо вне репозитория</span>
+      <span class="section-note">2 записи · 12.06 — воскресный прогон рутины «хвосты»: механический проход lint + сверка одной страницы с сырьём</span>
     </div>
     <!-- DASHBOARD:NEWS — замени карточки ниже записями из wiki/log.md, появившимися ПОСЛЕ даты в DASHBOARD:UPDATED-LINE (обычно это ровно сегодняшние; если прошлый прогон дашборд не обновил, возьми и пропущенные дни — иначе запись не покажется никогда, так и вышло 08-12). Один .news-card на запись: news-stamp = тип (news/ingest/project/query/decision/lint/config/practice; у записи news ссылка ведёт на страницу сводки wiki/news/novosti-YYYY-MM-DD.md), news-title = заголовок после "|", news-body = 1-2 предложения саммари текста записи, news-links = ссылки на упомянутые [[wiki-страницы]] в формате https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/<категория>/<slug>.md. Если новых записей нет — покажи одну карточку с news-stamp "тихо" и текстом "Сегодня новых материалов не добавлено — не нашлось ничего, что прошло бы порог качества." Обнови section-note (число записей и даты). Похожие по сути записи (формализация старых решений, дубли инбокса) можно объединять в одну карточку — дашборд читают глазами, не парсером. -->
     <div class="news-list">
 
       <article class="news-card">
         <span class="news-stamp">lint</span>
-        <div class="news-title">Допроверка obsidian-web-clipper: версия 1.7.1→1.8.6, механизм без изменений, troubleshooting-документ подтверждённо вне репозитория</div>
-        <div class="news-body">Флагнутая страница, 59 дней без допроверки. Прямой `git clone` репозитория подтвердил скачок версии (шесть релизов с 10-07) без расхождений в механике `legacyMode`/буфер обмена/URI-фолбэк. `docs/Troubleshoot Web Clipper.md`, пропажу которого нашла допроверка 10-07, подтверждённо остаётся отсутствующим — не регрессия, повторный фетч `help.obsidian.md` снова `ENOTFOUND`.</div>
+        <div class="news-title">Механический проход: 31 просроченная «Актуально на» (+2), без новых блокировок</div>
+        <div class="news-body">400 страниц, 53 находки. Шесть страниц из прошлого остатка закрылись в промежутке (agentic-ai-foundation, pinecone, hindsight, unsloth, laya, obsidian-web-clipper), на их место — восемь новых пересечений 30-дневного порога, все повторные. Находки ушли в консолидированный пункт бэклога, не чинились на месте.</div>
         <div class="news-links">
-          <a href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/entities/obsidian-web-clipper.md">obsidian-web-clipper</a>
+          <a href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/gaps-backlog.md">gaps-backlog.md</a>
+        </div>
+      </article>
+
+      <article class="news-card">
+        <span class="news-stamp">lint</span>
+        <div class="news-title">Сверка с сырьём: agent-harness — расхождений не найдено</div>
+        <div class="news-body">Старейшая страница вики, никогда не проходившая процесс «сверка с сырьём» (ingest 08-18, собрана из пяти источников, правилась автономными рутинами трижды). Все пять raw-файлов прочитаны целиком; каждое нетривиальное утверждение (+13,7 пункта LangChain, восемь частей харнеса, четыре функции OpenAI, семь слоёв академической таксономии, механизмы SoL-Pi, слои памяти always-on агента) совпало с источником.</div>
+        <div class="news-links">
+          <a href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/concepts/agent-harness.md">agent-harness</a>
         </div>
       </article>
 
@@ -394,7 +403,7 @@
         <a class="tree-row" href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/entities/mitchell-hashimoto.md"><span class="tree-name">mitchell-hashimoto</span><span class="tree-desc">сооснователь HashiCorp, ввёл термин «харнес-инжиниринг» и принцип структурно невозможной ошибки</span></a>
         <a class="tree-row" href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/entities/claude-code.md"><span class="tree-name">claude-code</span><span class="tree-desc">CLI-агент Anthropic, движок этой вики; 12-04 — changelog 2.1.334–336: дефолтный порог автосжатия на 1M-моделях сдвинут к ~400К (расходится со старым ~967 тыс., раскатка неполная), auto mode шире проверяет Bash/PowerShell-команды; 12-01 — changelog 2.1.333: /code-review читает REVIEW.md корня ветки, компакция больше не восстанавливает прикреплённые файлы, ломающее изменение --allowedTools/--tools; 11-30 — enterprise-гайд по безопасности кодинг-агентов систематизирует настройки харнеса под рамку четырёх слоёв; 11-23 — `/goal`: конкретный синтаксис, из официального блога про loop engineering</span></a>
         <a class="tree-row" href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/entities/obsidian.md"><span class="tree-name">obsidian</span><span class="tree-desc">markdown-редактор с графом связей, IDE для просмотра вики</span></a>
-        <a class="tree-row" href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/entities/obsidian-web-clipper.md"><span class="tree-name">obsidian-web-clipper</span><span class="tree-desc">расширение браузера для сохранения статей; установлено и используется с 07-07; допроверка 12-05 — версия 1.7.1→1.8.6 (шесть релизов), механизм без изменений, troubleshooting-документ подтверждённо вне репозитория, заблокированный help.obsidian.md</span><span class="badge-new">обновлено</span></a>
+        <a class="tree-row" href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/entities/obsidian-web-clipper.md"><span class="tree-name">obsidian-web-clipper</span><span class="tree-desc">расширение браузера для сохранения статей; установлено и используется с 07-07; допроверка 12-05 — версия 1.7.1→1.8.6 (шесть релизов), механизм без изменений, troubleshooting-документ подтверждённо вне репозитория, заблокированный help.obsidian.md</span></a>
         <a class="tree-row" href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/entities/antigravity-ide.md"><span class="tree-name">antigravity-ide</span><span class="tree-desc">альтернативная IDE для запуска Claude Code (не используется)</span></a>
         <a class="tree-row" href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/entities/pinecone.md"><span class="tree-name">pinecone</span><span class="tree-desc">векторная БД для масштабирования (не используется); 12-01 — формат поля статуса приведён к регэкспу lint_wiki.py, счётчик свежести снят; 10-16 — официальный MCP работает только с индексами integrated inference, self-hosted Nexus README не упомянут</span></a>
         <a class="tree-row" href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/entities/notebooklm.md"><span class="tree-name">notebooklm</span><span class="tree-desc">RAG-система Google, контраст с паттерном этой вики</span></a>
