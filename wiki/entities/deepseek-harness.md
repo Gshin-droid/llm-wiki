@@ -173,8 +173,9 @@
 - **Закрытие пробела 2026-10-13:** повторный прямой фетч `docs/capability-seams.md` (дважды) и `docs/architecture.md` — исправление собственной неточности 08-24 про сменность реестра инструментов (`ctx.tools`)
 - **Ежемесячный цикл 2026-10-30:** README, SAFETY.md, `github.com/topics/dsh-plugin` — второй цикл проверки «вышел ли из preview / живы ли плагины / появились ли границы прав», вердикт не изменился
 - **Ежемесячный цикл 2026-12-03:** README, SAFETY.md, `github.com/topics/dsh-plugin` — третий цикл той же проверки, вердикт не изменился (тег `dsh-plugin` 24 862 → 37 254)
+- **Побочная находка 2026-12-07** (допроверка [[strata]], не отдельный визит сюда — «Актуально на» этой страницы не сдвинута): `docs/SAFETY.md` репозитория `Niko1221/Strata` называет DeepSeek Harness встроенным кодинг-агентом Strata, с телеметрией, выключенной самой Strata по умолчанию — первое известное вики распространение `dsh` сторонним продуктом как компонента, не просто отдельного инструмента для разработки.
 
 ## Связи
 
 - Концепты: [[spatiotemporal-composability]], [[agent-harness]], [[ai-security-by-design]]
-- Сущности: [[claude-code]], [[opencode]], [[openrouter]], [[zproger]], [[planning-with-files]] (официальный плагин `dsh-planning-with-files`, допроверка 10-12)
+- Сущности: [[claude-code]], [[opencode]], [[openrouter]], [[zproger]], [[planning-with-files]] (официальный плагин `dsh-planning-with-files`, допроверка 10-12), [[strata]] (встраивает `dsh` как кодинг-агент, допроверка 12-07)
