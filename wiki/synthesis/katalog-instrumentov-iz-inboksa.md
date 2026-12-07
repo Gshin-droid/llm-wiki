@@ -73,6 +73,7 @@
 
 ## Связи
 
+- [[inboks-sortirovka-2026-12-07]] — продолжение: инбокс за 20.10–03.12 одной строкой, без таблиц (2026-12-07)
 - [[agent-harness]] — оболочки агентов (Orca, MiniMax Code, Cline Desktop)
 - [[llm-memory-landscape]] — OpenViking
 - [[zabor-i-stena-prava-agenta]] — порядок перед установкой
