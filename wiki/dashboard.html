@@ -342,66 +342,35 @@
     <div class="updated">
       <div class="pulse-row"><span class="pulse-dot"></span><span>автопополнение активно</span></div>
       <!-- DASHBOARD:UPDATED-LINE — обнови на дату сегодняшнего запуска и дату следующего (рутина «хвосты» ходит ежедневно в 08:00 по Алматы) -->
-      <div class="mono">обновлено 2026-12-07 (4 записи) · след. запуск 08:00 (12.08)</div>
+      <div class="mono">обновлено 2026-12-08 (1 запись) · след. запуск 08:00 (12.09)</div>
     </div>
   </header>
 
   <!-- DASHBOARD:STATS — пересчитай: страниц = все .md в wiki/{entities,concepts,sources,projects,synthesis} (find wiki/entities -name '*.md' | wc -l и т.д.); "новых за сутки" = число файлов, изменённых/созданных коммитами с сегодняшней датой (git log --since=midnight --name-only --diff-filter=AM -- wiki/) -->
   <div class="stats">
-    <div class="stat"><span class="n">355</span><span class="l">страниц</span></div>
-    <div class="stat"><span class="n">9</span><span class="l">обновлено за сутки</span></div>
+    <div class="stat"><span class="n">356</span><span class="l">страниц</span></div>
+    <div class="stat"><span class="n">6</span><span class="l">обновлено за сутки</span></div>
     <div class="stat"><span class="n">89</span><span class="l">entities</span></div>
     <div class="stat"><span class="n">48</span><span class="l">concepts</span></div>
-    <div class="stat"><span class="n">199</span><span class="l">sources</span></div>
+    <div class="stat"><span class="n">200</span><span class="l">sources</span></div>
   </div>
 
   <section>
     <div class="section-head">
       <h2>Новости за последние сутки</h2>
-      <span class="section-note">4 записи · 12.07 — сводка новостей (Claude Code 2.1.337), полный разбор того же релиза, ежедневный процесс закрытия пробелов (допроверка strata — основной репозиторий, версия 0.2.28, пять семейств моделей, встроенный DeepSeek Harness), рутина практик (официальный Terraform-провайдер Claude Platform)</span>
+      <span class="section-note">1 запись · 12.08 — ежедневный процесс закрытия пробелов (официальная документация Claude Enterprise Inference Hooks / File checks)</span>
     </div>
     <!-- DASHBOARD:NEWS — замени карточки ниже записями из wiki/log.md, появившимися ПОСЛЕ даты в DASHBOARD:UPDATED-LINE (обычно это ровно сегодняшние; если прошлый прогон дашборд не обновил, возьми и пропущенные дни — иначе запись не покажется никогда, так и вышло 08-12). Один .news-card на запись: news-stamp = тип (news/ingest/project/query/decision/lint/config/practice; у записи news ссылка ведёт на страницу сводки wiki/news/novosti-YYYY-MM-DD.md), news-title = заголовок после "|", news-body = 1-2 предложения саммари текста записи, news-links = ссылки на упомянутые [[wiki-страницы]] в формате https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/<категория>/<slug>.md. Если новых записей нет — покажи одну карточку с news-stamp "тихо" и текстом "Сегодня новых материалов не добавлено — не нашлось ничего, что прошло бы порог качества." Обнови section-note (число записей и даты). Похожие по сути записи (формализация старых решений, дубли инбокса) можно объединять в одну карточку — дашборд читают глазами, не парсером. -->
     <div class="news-list">
 
       <article class="news-card">
-        <span class="news-stamp">news</span>
-        <div class="news-title">Сводка новостей: Claude Code 2.1.337 — breaking для auto mode-автоматизации, скиллы по умолчанию в фоне</div>
-        <div class="news-body">Окно 04.12–07.12.2026. Один пункт прошёл критерий: `claude -p`/Agent SDK теперь завершаются явной ошибкой, если auto mode не смог проверить действие; скиллы могут выполняться в фоне по умолчанию, если фронтматтер не ставит `background: false` — прямо касается того, как эта вика сама вызывает `wiki-ingest`/`wiki-lint`. Остальные категории (модели, регулирование КЗ/РФ/ЕС/США, доступность в СНГ, уязвимости) — без новых подтверждённых фактов за окно.</div>
-        <div class="news-links">
-          <a href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/news/novosti-2026-12-07.md">novosti-2026-12-07</a>
-        </div>
-      </article>
-
-      <article class="news-card">
         <span class="news-stamp">ingest</span>
-        <div class="news-title">Claude Code changelog 2.1.337: breaking для claude -p/SDK, скиллы в фоне по умолчанию</div>
-        <div class="news-body">Полный разбор ярусом 2. Проверка на практике неоднозначна: сам вызов Skill(wiki-ingest), которым оформлен этот разбор, вернулся синхронно, а не как фоновая задача — слабый сигнал, не опровержение. Записано как открытый вопрос в wiki/gaps-backlog.md, не как «проверено, риска нет». Дополнены claude-code и ai-security-by-design.</div>
+        <div class="news-title">Закрытие пробела: официальная документация Claude Enterprise Inference Hooks / File checks</div>
+        <div class="news-body">Пункт бэклога от 12-07 (не влез в бюджет рутины практик) закрыт автономно: три страницы platform.claude.com прочитаны целиком. Сторонний AI security server организации проверяет промпты/tool calls/файлы на allow/deny до инференса — первый в вики эталонный пример этого паттерна официальной спецификацией; дефолт fail open даже у security-функции; метка чувствительности файла (MIP) — забор по словам самого вендора. Инструмент не ставим (нет Enterprise-организации). Дополнены ai-security-by-design и zabor-i-stena-prava-agenta.</div>
         <div class="news-links">
-          <a href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/sources/claude-code-changelog-snapshot-2026-12-07.md">claude-code-changelog-snapshot-2026-12-07</a>
-          <a href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/entities/claude-code.md">claude-code</a>
+          <a href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/sources/claude-inference-hooks-docs.md">claude-inference-hooks-docs</a>
           <a href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/concepts/ai-security-by-design.md">ai-security-by-design</a>
-        </div>
-      </article>
-
-      <article class="news-card">
-        <span class="news-stamp">lint</span>
-        <div class="news-title">Допроверка strata: основной репозиторий (не форк), версия 0.2.28, пять семейств моделей, встроенный DeepSeek Harness</div>
-        <div class="news-body">Первая содержательная сверка с первоисточником с момента ingest'а (11-02/11-05) — не только формальное истечение «Актуально на». Продукт заметно вырос: добавились Qwen4-35B-A3B, Tencent Hy4-Flash, Qwen3.6-35B-A3B/Ornith, Inkling 2 Mini рядом с прежним Qwen3.8-Flash-Next; Apple Silicon добавлен для Flash-Next (старое «только Windows/Linux» устарело); MCP-сервер подтверждён отдельным инструментом с явной регистрацией, но основной путь агентской установки — прямые shell-команды. Главная находка — Strata встраивает deepseek-harness как кодинг-агент, с телеметрией, выключенной по умолчанию.</div>
-        <div class="news-links">
-          <a href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/entities/strata.md">strata</a>
-          <a href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/sources/strata-qwen-local-inference.md">strata-qwen-local-inference</a>
-          <a href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/entities/deepseek-harness.md">deepseek-harness</a>
-        </div>
-      </article>
-
-      <article class="news-card">
-        <span class="news-stamp">ingest</span>
-        <div class="news-title">Рутина практик: официальный Terraform-провайдер Claude Platform — аналогия ant apply стала фактом</div>
-        <div class="news-body">Публичная бета, релиз 02.12.2026 — декларативное управление организацией и ресурсами Managed Agents через `plan`/`apply`/`destroy`. Не замена `ant apply`, а более широкий инструмент рядом. Взяты паттерны: три семантики версионной ссылки на агента в multiagent-команде, дефолт-запрет тулов + точечное разрешение по роли, scheduled deployment как код; явное предупреждение источника — Terraform-state хранит system prompt'ы и память агентов в открытом виде. Инструмент не ставим (нет развёрнутых Managed Agents). Два лида в gaps-backlog: Inference Hooks/File checks и четыре пропущенные записи managed_agents cookbook.</div>
-        <div class="news-links">
-          <a href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/sources/claude-terraform-provider-launch.md">claude-terraform-provider-launch</a>
-          <a href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/entities/claude-managed-agents.md">claude-managed-agents</a>
-          <a href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/entities/claude-admin-api.md">claude-admin-api</a>
+          <a href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/synthesis/zabor-i-stena-prava-agenta.md">zabor-i-stena-prava-agenta</a>
         </div>
       </article>
 
@@ -570,9 +539,9 @@
     </details>
 
     <details class="drawer">
-      <summary><span class="drawer-label">Sources</span><span class="drawer-desc">саммари загруженных источников</span><span class="drawer-count">199</span></summary>
+      <summary><span class="drawer-label">Sources</span><span class="drawer-desc">саммари загруженных источников</span><span class="drawer-count">200</span></summary>
       <div class="tree-rows">
-        <a class="tree-row" href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/sources/claude-code-changelog-snapshot-2026-12-07.md"><span class="tree-name">claude-code-changelog-snapshot-2026-12-07</span><span class="tree-desc">changelog Claude Code 2.1.337 (04.12.2026) — breaking для claude -p/SDK при непроверенном auto mode действии, скиллы могут выполняться в фоне по умолчанию (касается wiki-ingest/wiki-lint, проверка на практике неоднозначна)</span><span class="badge-new">новое</span></a>
+        <a class="tree-row" href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/sources/claude-code-changelog-snapshot-2026-12-07.md"><span class="tree-name">claude-code-changelog-snapshot-2026-12-07</span><span class="tree-desc">changelog Claude Code 2.1.337 (04.12.2026) — breaking для claude -p/SDK при непроверенном auto mode действии, скиллы могут выполняться в фоне по умолчанию (касается wiki-ingest/wiki-lint, проверка на практике неоднозначна)</span></a>
         <a class="tree-row" href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/sources/claude-code-changelog-snapshot-2026-12-04.md"><span class="tree-name">claude-code-changelog-snapshot-2026-12-04</span><span class="tree-desc">changelog Claude Code 2.1.334–336 (01–03.12.2026) — дефолтный порог автосжатия на 1M-моделях сдвинут к ~400К (расходится со старым ~967 тыс., раскатка неполная), auto mode шире проверяет Bash/PowerShell-команды</span></a>
         <a class="tree-row" href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/sources/claude-code-changelog-snapshot-2026-12-01.md"><span class="tree-name">claude-code-changelog-snapshot-2026-12-01</span><span class="tree-desc">changelog Claude Code 2.1.333 (30.11.2026) — /code-review читает REVIEW.md корня ветки, компакция больше не восстанавливает прикреплённые файлы/скачанное/результаты инструментов, ломающее изменение --allowedTools/--tools, фон SDK-сессий завершается с исчезновением хоста</span></a>
         <a class="tree-row" href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/sources/claude-mcp-skills-tasks-elicitation-files.md"><span class="tree-name">claude-mcp-skills-tasks-elicitation-files</span><span class="tree-desc">MCP-серверы могут нести скиллы (Skills over MCP, бета), вести долгие операции в фоне (Tasks, GA), приостанавливать вызов для подтверждения пользователя формой (Elicitation) — продуктовая раскатка известных SEP-2640/SEP-2663; tool search режет контекст описаний тулов &gt;85%</span></a>
@@ -703,7 +672,8 @@
         <a class="tree-row" href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/sources/claude-fable-5-1-launch.md"><span class="tree-name">claude-fable-5-1-launch</span><span class="tree-desc">запуск Claude Fable 5.1 (01.09) + Claude Code v2.1.257–2.1.260: $10/$50 без изменений, 1M контекст, кэш 0.025×, Claude Mythos 5.1 для Project Glasswing, Containment Escape rule, managedMcpServers</span></a>
         <a class="tree-row" href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/sources/claude-code-insights-docs.md"><span class="tree-name">claude-code-insights-docs</span><span class="tree-desc">официальная документация: команда /insights анализирует до 200 сессий Claude Code на машине, HTML-отчёт в ~/.claude/usage-data/report.html — «как» вы работаете, а не «сколько» потратили</span></a>
         <a class="tree-row" href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/sources/ant-apply-managed-agents-docs.md"><span class="tree-name">ant-apply-managed-agents-docs</span><span class="tree-desc">официальная документация: ant apply — Managed Agents как инфраструктура-как-код, ресурсы файлами в репозитории + claude-lock.json, отказ применять план при ручной правке через Console</span></a>
-        <a class="tree-row" href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/sources/claude-terraform-provider-launch.md"><span class="tree-name">claude-terraform-provider-launch</span><span class="tree-desc">официальный Terraform-провайдер Claude Platform (публичная бета, релиз 02.12.2026) — декларативное управление организацией и Managed Agents; не замена ant apply; паттерны multiagent-команды и scheduled deployment, предупреждение про секреты в открытом виде в Terraform-state</span><span class="badge-new">новое</span></a>
+        <a class="tree-row" href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/sources/claude-terraform-provider-launch.md"><span class="tree-name">claude-terraform-provider-launch</span><span class="tree-desc">официальный Terraform-провайдер Claude Platform (публичная бета, релиз 02.12.2026) — декларативное управление организацией и Managed Agents; не замена ant apply; паттерны multiagent-команды и scheduled deployment, предупреждение про секреты в открытом виде в Terraform-state</span></a>
+        <a class="tree-row" href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/sources/claude-inference-hooks-docs.md"><span class="tree-name">claude-inference-hooks-docs</span><span class="tree-desc">официальная документация Claude Enterprise Inference Hooks / File checks — сторонний AI security server проверяет промпты/tool calls/файлы на allow/deny до инференса; дефолт fail open, verdict только allow/deny, метка MIP как забор; инструмент не ставим</span><span class="badge-new">новое</span></a>
         <a class="tree-row" href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/sources/planning-with-files-review.md"><span class="tree-name">planning-with-files-review</span><span class="tree-desc">наводка из инбокса без ссылки на открытый скилл персистентного файлового планирования — репозиторий прочитан напрямую, механика оказалась шире одного абзаца поста</span></a>
         <a class="tree-row" href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/sources/claude-cookbook-scheduled-repository-reviewer.md"><span class="tree-name">claude-cookbook-scheduled-repository-reviewer</span><span class="tree-desc">официальный recipe Claude Agent SDK Cookbook: read-only ревьюер репозитория на cron, three-layer path confinement, непрерывность через resume_session_id</span></a>
         <a class="tree-row" href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/sources/apache-maka-architecture-docs.md"><span class="tree-name">apache-maka-architecture-docs</span><span class="tree-desc">семь официальных документов Apache Maka: журнал как канон, T1/T2, четыре объяснения пропавшего результата</span></a>
