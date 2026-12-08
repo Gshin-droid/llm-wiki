@@ -5,6 +5,7 @@ captured: 2026-11-08 21:26:24
 via: "сводка обсуждений"
 url: "https://www.alibabacloud.com/help/en/model-studio/coding-plan"
 ---
+{% raw %}
 
 # Alibaba Cloud Model Studio: один ключ на китайские модели
 
@@ -81,3 +82,4 @@ R'`I���'���f(i5d�P���ж��q�-���s�4@��L��
 ��>�
 ��	T$��!�ivL:��#)���U �}�F�
 ���L�"|�I�+�3�@���/�
+{% endraw %}
