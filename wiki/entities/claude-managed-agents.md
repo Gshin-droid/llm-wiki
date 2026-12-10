@@ -247,6 +247,11 @@ with client.beta.sessions.events.stream(session.id) as stream:
 ## Ограничения
 Beta-статус (заголовки `managed-agents-2026-04-01` / `agent-memory-2026-07-22`). Stateful по дизайну (session state хранится на сервере Anthropic) — из-за этого **не подходит под Zero Data Retention и HIPAA BAA**. MCP tunnels и Dreams — более узкий research preview, нужен отдельный запрос доступа (DIY-версия Dreams через dynamic workflow разобрана выше).
 
+## Дополнение (2026-12-09): «мозг отдельно от рук» ([[anthropic-cma-workshop-obvyazka-dopushcheniya]])
+
+По рассказу инженеров Anthropic (воркшоп), агент разделён на три заменяемые части: сессия (журнал событий только на дописывание — единственное, что надо беречь), обвязка с моделью («мозг», при падении поднимается новая и продолжает по журналу), песочницы и вызовы MCP («руки», по запросу). Первая версия держала всё в одном контейнере («питомец») и плохо отлаживалась. Секреты: в песочнице лежит заглушка, настоящее значение подставляется на выходе и только для разрешённых адресов; модель ключа не видит. Заявленное сокращение времени до первого токена (~90%) — замер Anthropic, не проверен.
+
+
 ## Связи
 - Источники: [[claude-managed-agents-overview]], [[claude-cookbook-managed-agents-production-memory]], [[claude-cookbook-managed-agents-hitl-multiagent]], [[claude-cookbook-managed-agents-issue-outcome-grader]], [[claude-cookbook-managed-agents-iterate-explore]], [[claude-cookbook-managed-agents-versioning-monitoring]], [[claude-cookbook-managed-agents-mongodb-planbig]], [[claude-cookbook-managed-agents-advisor-budget]], [[claude-cookbook-managed-agents-skills-geo]], [[claude-cookbook-managed-agents-data-analyst]], [[claude-code-changelog-snapshot-2026-08-22]], [[ant-apply-managed-agents-docs]], [[claude-commerce-agents-blueprint]], [[claude-managed-agents-auto-permission-policy]], [[claude-agent-observability-platform]], [[claude-terraform-provider-launch]], [[claude-cma-dreaming-cookbook]], [[claude-cma-agent-security-review-cookbook]]
 - Сущности: [[claude-agent-sdk]], [[claude-code]], [[commerce-agents]]

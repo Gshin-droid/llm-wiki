@@ -19,7 +19,7 @@
 - ОС на ассемблере 24 КБ + Qwen3-0.6B (alesha-pro/llm.asm) — игрушка — [первоисточник](https://github.com/alesha-pro/llm.asm/tree/main/02-baremetal-os)
 - DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic, Q4 ~5,6 ГБ — [первоисточник](https://huggingface.co/xtools-at/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic) (#409)
 - Gemini Decision 1: $0,10/1M, 256K, классификатор решений — [первоисточник](https://aistudio.google.com/docs/decisions-api) (#444)
-- DeepSeek API: поиск, файлы, OCR, ASR, TTS; deepseek-ai/chat-demo — [первоисточник](https://cdn.deepseek.com/chat-demo) (#468)
+- DeepSeek API: поиск, файлы, OCR, ASR, TTS; deepseek-ai/chat-demo — [первоисточник](https://cdn.deepseek.com/chat-demo) (#468); дубль #504: статический чат без бэкенда (MIT), API-ключ хранится в `localStorage` браузера — образец того, как нельзя: секреты только на бэкенде
 - nihui/h3-ncnn-vulkan — MiniMax H3 с 3 ГБ видеопамяти, веса 128 ГБ с SSD — [первоисточник](https://github.com/nihui/h3-ncnn-vulkan) (#792)
 - препринт Балестриеро–ЛеКун: модель 109M против 72B (alphaxiv 2610.39302) — [первоисточник](https://www.alphaxiv.org/pdf/2610.39302) (#297)
 - Revolut: 2000 инженеров на свой GLM (trendingtopics.eu) — [первоисточник](https://www.trendingtopics.eu/revolut-glm-open-weight-coding-costs/) (#381)
@@ -32,7 +32,7 @@
 - NVIDIA NVFP4 DeepSeek-V4.1-Flash-1017 — [первоисточник](https://huggingface.co/nvidia/DeepSeek-V4.1-Flash-1017-NVFP4) (#265)
 - Anthropic Natural Language Autoencoders: модель знала, что её тестируют — [первоисточник](https://transformer-circuits.pub/2026/nla/) (#498)
 - Hy4 Flash API: $0,07/$0,281 — [первоисточник](https://hy.tencent.ai/research/h) (#511)
-- Hy4 Flash — открытые веса 224B-A12B — [первоисточник](https://huggingface.co/tencent/Hy4-flash) (#539)
+- Hy4 Flash — открытые веса, по карточке 220B (в посте 224B), 12B активных; лицензия Tencent Hy License — [первоисточник](https://huggingface.co/tencent/Hy4-flash) (#539)
 - LoRA Qwen3.8-27B-pi-adapted — [первоисточник](https://huggingface.co/harness-hub/Qwen3.8-27B-pi-adapted) (#556)
 - тезисы Карпатого о малых моделях, TwIL-8B — [первоисточник](https://x.com/0xCodez/status/2118424826968748242?a=ZaiSqL04zRhf-R_hyAQ&s=19) (#554)
 - Inkling 2 Mini Uncensored GGUF (AtomicChat) — [первоисточник](https://huggingface.co/AtomicChat/Inkling-2-Mini-Uncensored-GGUF) (#586)
