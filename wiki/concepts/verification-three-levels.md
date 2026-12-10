@@ -170,6 +170,7 @@ zeroshot собирает правило в граф: автор пишет, о�
 - [[claude-code-changelog-snapshot-2026-10-15]] — фикс 2.1.301, пример ложного отчёта об успехе у Dynamic Workflows
 - [[claude-code-changelog-snapshot-2026-11-04]] — `onFailure: "block"` для хуков Agent SDK: сбой проверяющего хука теперь блокирует действие вместо fail-open пропуска
 - [[whiteboard-devfast-agent-review-canvas]] — журнал решений агента как способ удешевить проверку человеком
+- [[claude-cma-agent-security-review-cookbook]] — детективное ревью логов агента: структурные правила (код) → regex-правила с таймаутами (эвристика с явными границами) → LLM-ревьюер (замена замера на эталонах в проде, с протоколом, проверенным кодом, не только текстом промпта) → человек на полосах Look/Act
 
 ## Связи
 - Концепты: [[agent-harness]] (общая картина обвязки, восемь частей и пять болей), [[long-running-agent-harness]] (Default-FAIL Contract и Fresh-Context Evaluator — те же идеи в форме примитивов), [[ai-security-by-design]], [[invariant-vidno-znachit-zapisano]], [[agent-observability]] (продакшн-трассы как непрерывный вход второго уровня)
