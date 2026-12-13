@@ -342,14 +342,14 @@
     <div class="updated">
       <div class="pulse-row"><span class="pulse-dot"></span><span>автопополнение активно</span></div>
       <!-- DASHBOARD:UPDATED-LINE — обнови на дату сегодняшнего запуска и дату следующего (рутина «хвосты» ходит ежедневно в 08:00 по Алматы) -->
-      <div class="mono">обновлено 2026-12-12 (1 запись) · след. запуск 08:00 (12.13)</div>
+      <div class="mono">обновлено 2026-12-13 (2 записи) · след. запуск 08:00 (12.14)</div>
     </div>
   </header>
 
   <!-- DASHBOARD:STATS — пересчитай: страниц = все .md в wiki/{entities,concepts,sources,projects,synthesis} (find wiki/entities -name '*.md' | wc -l и т.д.); "новых за сутки" = число файлов, изменённых/созданных коммитами с сегодняшней датой (git log --since=midnight --name-only --diff-filter=AM -- wiki/) -->
   <div class="stats">
     <div class="stat"><span class="n">366</span><span class="l">страниц</span></div>
-    <div class="stat"><span class="n">5</span><span class="l">обновлено за сутки</span></div>
+    <div class="stat"><span class="n">2</span><span class="l">обновлено за сутки</span></div>
     <div class="stat"><span class="n">89</span><span class="l">entities</span></div>
     <div class="stat"><span class="n">49</span><span class="l">concepts</span></div>
     <div class="stat"><span class="n">208</span><span class="l">sources</span></div>
@@ -358,18 +358,26 @@
   <section>
     <div class="section-head">
       <h2>Новости за последние сутки</h2>
-      <span class="section-note">1 запись · 12.12 — ежедневный процесс закрытия пробелов: допроверка VoiceStudio по первоисточнику</span>
+      <span class="section-note">2 записи · 12.13 — воскресный прогон рутины хвостов: механический проход + сверка с сырьём</span>
     </div>
     <!-- DASHBOARD:NEWS — замени карточки ниже записями из wiki/log.md, появившимися ПОСЛЕ даты в DASHBOARD:UPDATED-LINE (обычно это ровно сегодняшние; если прошлый прогон дашборд не обновил, возьми и пропущенные дни — иначе запись не покажется никогда, так и вышло 08-12). Один .news-card на запись: news-stamp = тип (news/ingest/project/query/decision/lint/config/practice; у записи news ссылка ведёт на страницу сводки wiki/news/novosti-YYYY-MM-DD.md), news-title = заголовок после "|", news-body = 1-2 предложения саммари текста записи, news-links = ссылки на упомянутые [[wiki-страницы]] в формате https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/<категория>/<slug>.md. Если новых записей нет — покажи одну карточку с news-stamp "тихо" и текстом "Сегодня новых материалов не добавлено — не нашлось ничего, что прошло бы порог качества." Обнови section-note (число записей и даты). Похожие по сути записи (формализация старых решений, дубли инбокса) можно объединять в одну карточку — дашборд читают глазами, не парсером. -->
     <div class="news-list">
 
       <article class="news-card">
         <span class="news-stamp">lint</span>
-        <div class="news-title">Допроверка пункта бэклога: VoiceStudio — закрыт разброс чисел звёзд, бухгалтерия strata исправлена</div>
-        <div class="news-body">Первая содержательная сверка voicestudio по первоисточнику с ingest'а (прямой `git clone` вместо прежнего WebFetch-пересказа): старый разброс чисел звёзд (18 697/«более 50 000»/98,8k) закрыт прямым просмотром репозитория — 126,1k звёзд/14,2k форков. Микрофон/MCP-права подтверждены без изменений, найдены платные уровни VoiceStudio Pro/Cloud и уточнение лицензии весов (CC-BY-NC). Попутно исправлена бухгалтерия: допроверка strata (сделана 12-07 другой работой) не была отражена в цепочке бэклога.</div>
+        <div class="news-title">Сверка с сырьём: 10k-website-checklist — расхождений не найдено</div>
+        <div class="news-body">Последняя из пяти никогда не сверявшихся concept-страниц первого батча ingest'а (07-07) — выбрана как единственная с проверяемыми фактами, не оценочным контентом. Все восемь пунктов воркфлоу и 8-пунктовый чек-лист подтверждены транскриптом дословно по таймкодам, расхождений и утверждений без якоря не найдено.</div>
         <div class="news-links">
-          <a href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/entities/voicestudio.md">voicestudio</a>
-          <a href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/sources/voicestudio-local-tts-asr.md">voicestudio-local-tts-asr</a>
+          <a href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/concepts/10k-website-checklist.md">10k-website-checklist</a>
+          <a href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/sources/metics-media-10k-website.md">metics-media-10k-website</a>
+        </div>
+      </article>
+
+      <article class="news-card">
+        <span class="news-stamp">lint</span>
+        <div class="news-title">Механический проход: 33 просроченных «Актуально на», без новых блокировок</div>
+        <div class="news-body">415 страниц, 54 находки, битых ссылок/сирот нет. strata/voicestudio закрылись в промежутке между прогонами, на их место пришли четыре повторных истечения порога (gsd-get-shit-done, clm-8b, claude-statusline, mem0) — все уже допроверялись раньше. Находки сложены в консолидированный пункт gaps-backlog.md, не чинятся на месте.</div>
+        <div class="news-links">
           <a href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/gaps-backlog.md">gaps-backlog</a>
         </div>
       </article>
