@@ -59,4 +59,4 @@
 - Сущности: [[claude-code]], [[vibe-coding-channel]]
 - Синтез: [[zabor-i-stena-prava-agenta]] (правила проверки вне досягаемости проверяемого)
 - Концепты: [[verification-three-levels]] (требование `file:line` у находки)
-- Источники: [[claude-code-changelog-snapshot-2026-12-01]] (первое упоминание REVIEW.md одной строкой)
+- Источники: [[claude-code-changelog-snapshot-2026-12-01]] (первое упоминание REVIEW.md одной строкой), [[claude-cookbook-pr-review-crew]] (тот же принцип на шаг дальше — не только правила недостижимы для правки, но сам вердикт проверки вычисляет отдельный код, а не тот, кто правила читает)
