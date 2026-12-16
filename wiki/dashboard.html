@@ -342,26 +342,46 @@
     <div class="updated">
       <div class="pulse-row"><span class="pulse-dot"></span><span>автопополнение активно</span></div>
       <!-- DASHBOARD:UPDATED-LINE — обнови на дату сегодняшнего запуска и дату следующего (рутина «хвосты» ходит ежедневно в 08:00 по Алматы) -->
-      <div class="mono">обновлено 2026-12-16 (1 запись) · след. запуск 08:00 (12.17)</div>
+      <div class="mono">обновлено 2026-12-16 (3 записи) · след. запуск 08:00 (12.17)</div>
     </div>
   </header>
 
   <!-- DASHBOARD:STATS — пересчитай: страниц = все .md в wiki/{entities,concepts,sources,projects,synthesis} (find wiki/entities -name '*.md' | wc -l и т.д.); "новых за сутки" = число файлов, изменённых/созданных коммитами с сегодняшней датой (git log --since=midnight --name-only --diff-filter=AM -- wiki/) -->
   <div class="stats">
-    <div class="stat"><span class="n">368</span><span class="l">страниц</span></div>
-    <div class="stat"><span class="n">4</span><span class="l">обновлено за сутки</span></div>
+    <div class="stat"><span class="n">369</span><span class="l">страниц</span></div>
+    <div class="stat"><span class="n">9</span><span class="l">обновлено за сутки</span></div>
     <div class="stat"><span class="n">89</span><span class="l">entities</span></div>
     <div class="stat"><span class="n">49</span><span class="l">concepts</span></div>
-    <div class="stat"><span class="n">210</span><span class="l">sources</span></div>
+    <div class="stat"><span class="n">211</span><span class="l">sources</span></div>
   </div>
 
   <section>
     <div class="section-head">
       <h2>Новости за последние сутки</h2>
-      <span class="section-note">1 запись · 12.16 — рутина хвостов (допроверка multica)</span>
+      <span class="section-note">3 записи · 12.16 — рутина новостей (сводка + разбор ярусом 2), рутина хвостов (допроверка multica)</span>
     </div>
     <!-- DASHBOARD:NEWS — замени карточки ниже записями из wiki/log.md, появившимися ПОСЛЕ даты в DASHBOARD:UPDATED-LINE (обычно это ровно сегодняшние; если прошлый прогон дашборд не обновил, возьми и пропущенные дни — иначе запись не покажется никогда, так и вышло 08-12). Один .news-card на запись: news-stamp = тип (news/ingest/project/query/decision/lint/config/practice; у записи news ссылка ведёт на страницу сводки wiki/news/novosti-YYYY-MM-DD.md), news-title = заголовок после "|", news-body = 1-2 предложения саммари текста записи, news-links = ссылки на упомянутые [[wiki-страницы]] в формате https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/<категория>/<slug>.md. Если новых записей нет — покажи одну карточку с news-stamp "тихо" и текстом "Сегодня новых материалов не добавлено — не нашлось ничего, что прошло бы порог качества." Обнови section-note (число записей и даты). Похожие по сути записи (формализация старых решений, дубли инбокса) можно объединять в одну карточку — дашборд читают глазами, не парсером. -->
     <div class="news-list">
+
+      <article class="news-card">
+        <span class="news-stamp">ingest</span>
+        <div class="news-title">Claude Code changelog 2.1.347–348 — лазейка Bash через xargs закрыта, та же проверка впервые на Agent SDK/GitHub Actions</div>
+        <div class="news-body">Ярус 2 рутины новостей. Bash allow-правила (<code>Bash(rm *)</code> и т.п.) больше не покрывают ту же команду через <code>xargs</code>; та же проверка read-only Bash с шелл-синтаксисом впервые действует и в Agent SDK-приложениях/GitHub Actions, не только в CLI. Отдельно: <code>MEMORY.md</code> больше не подаётся как обязательная инструкция (строгие правила — в CLAUDE.md), новое предупреждение о несработавшем хуке в <code>claude -p</code>.</div>
+        <div class="news-links">
+          <a href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/sources/claude-code-changelog-snapshot-2026-12-16.md">claude-code-changelog-snapshot-2026-12-16</a>
+          <a href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/entities/claude-code.md">claude-code</a>
+          <a href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/synthesis/zabor-i-stena-prava-agenta.md">zabor-i-stena-prava-agenta</a>
+        </div>
+      </article>
+
+      <article class="news-card">
+        <span class="news-stamp">news</span>
+        <div class="news-title"><a href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/news/novosti-2026-12-16.md">Сводка новостей 2026-12-16</a></div>
+        <div class="news-body">Окно 13–16.12. Claude Code 2.1.347–348 — закрыта лазейка Bash-разрешений через <code>xargs</code>, та же проверка распространена на Agent SDK/GitHub Actions (полный разбор ярусом 2 — карточка выше); DeepSeek V4.1-Flash-1214 (14.12) — обновлённый открытый (MIT) чекпойнт с усиленным автономным управлением компьютером. Регулирование/доступность/уязвимости за окно — без нового.</div>
+        <div class="news-links">
+          <a href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/news/novosti-2026-12-16.md">novosti-2026-12-16</a>
+        </div>
+      </article>
 
       <article class="news-card">
         <span class="news-stamp">lint</span>
@@ -394,7 +414,7 @@
       <div class="tree-rows">
         <a class="tree-row" href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/entities/andrej-karpathy.md"><span class="tree-name">andrej-karpathy</span><span class="tree-desc">автор метода/гиста, лежащего в основе паттерна вики</span></a>
         <a class="tree-row" href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/entities/mitchell-hashimoto.md"><span class="tree-name">mitchell-hashimoto</span><span class="tree-desc">сооснователь HashiCorp, ввёл термин «харнес-инжиниринг» и принцип структурно невозможной ошибки</span></a>
-        <a class="tree-row" href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/entities/claude-code.md"><span class="tree-name">claude-code</span><span class="tree-desc">CLI-агент Anthropic, движок этой вики; 12-13 — changelog 2.1.345–346: auto mode больше не слушает хуки скиллов/команд/субагентов (только settings/plugin), впервые ломающее для managed sandbox-настроек и bwrap/socat не из системных путей на Linux, песочница держит сам Claude Code read-only; 12-10 — changelog 2.1.339–341: пять сужений дефолта прав агента подряд (сэндбокс не читает сохранённые логины, auto mode останавливает только свои процессы, подтверждение перед untrusted worktree, claude -p guard на чужой аккаунт, блокировка флагнутых MCP browser/simulator действий); 12-07 — changelog 2.1.337: breaking для claude -p/SDK при непроверенном auto mode действии, скиллы могут выполняться в фоне по умолчанию (касается wiki-ingest/wiki-lint); 12-04 — changelog 2.1.334–336: дефолтный порог автосжатия на 1M-моделях сдвинут к ~400К (расходится со старым ~967 тыс., раскатка неполная), auto mode шире проверяет Bash/PowerShell-команды; 12-01 — changelog 2.1.333: /code-review читает REVIEW.md корня ветки, компакция больше не восстанавливает прикреплённые файлы, ломающее изменение --allowedTools/--tools; 11-30 — enterprise-гайд по безопасности кодинг-агентов систематизирует настройки харнеса под рамку четырёх слоёв; 11-23 — `/goal`: конкретный синтаксис, из официального блога про loop engineering</span></a>
+        <a class="tree-row" href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/entities/claude-code.md"><span class="tree-name">claude-code</span><span class="tree-desc">CLI-агент Anthropic, движок этой вики; 12-16 — changelog 2.1.347–348: закрыта лазейка Bash allow-правил через xargs, та же проверка read-only Bash впервые распространена на Agent SDK/GitHub Actions, MEMORY.md больше не обязательная инструкция, предупреждение о несработавшем хуке в claude -p; 12-13 — changelog 2.1.345–346: auto mode больше не слушает хуки скиллов/команд/субагентов (только settings/plugin), впервые ломающее для managed sandbox-настроек и bwrap/socat не из системных путей на Linux, песочница держит сам Claude Code read-only; 12-10 — changelog 2.1.339–341: пять сужений дефолта прав агента подряд (сэндбокс не читает сохранённые логины, auto mode останавливает только свои процессы, подтверждение перед untrusted worktree, claude -p guard на чужой аккаунт, блокировка флагнутых MCP browser/simulator действий); 12-07 — changelog 2.1.337: breaking для claude -p/SDK при непроверенном auto mode действии, скиллы могут выполняться в фоне по умолчанию (касается wiki-ingest/wiki-lint); 12-04 — changelog 2.1.334–336: дефолтный порог автосжатия на 1M-моделях сдвинут к ~400К (расходится со старым ~967 тыс., раскатка неполная), auto mode шире проверяет Bash/PowerShell-команды; 12-01 — changelog 2.1.333: /code-review читает REVIEW.md корня ветки, компакция больше не восстанавливает прикреплённые файлы, ломающее изменение --allowedTools/--tools; 11-30 — enterprise-гайд по безопасности кодинг-агентов систематизирует настройки харнеса под рамку четырёх слоёв; 11-23 — `/goal`: конкретный синтаксис, из официального блога про loop engineering</span></a>
         <a class="tree-row" href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/entities/obsidian.md"><span class="tree-name">obsidian</span><span class="tree-desc">markdown-редактор с графом связей, IDE для просмотра вики</span></a>
         <a class="tree-row" href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/entities/obsidian-web-clipper.md"><span class="tree-name">obsidian-web-clipper</span><span class="tree-desc">расширение браузера для сохранения статей; установлено и используется с 07-07; допроверка 12-05 — версия 1.7.1→1.8.6 (шесть релизов), механизм без изменений, troubleshooting-документ подтверждённо вне репозитория, заблокированный help.obsidian.md</span></a>
         <a class="tree-row" href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/entities/antigravity-ide.md"><span class="tree-name">antigravity-ide</span><span class="tree-desc">альтернативная IDE для запуска Claude Code (не используется)</span></a>
@@ -540,9 +560,10 @@
     </details>
 
     <details class="drawer">
-      <summary><span class="drawer-label">Sources</span><span class="drawer-desc">саммари загруженных источников</span><span class="drawer-count">210</span></summary>
+      <summary><span class="drawer-label">Sources</span><span class="drawer-desc">саммари загруженных источников</span><span class="drawer-count">211</span></summary>
         <a class="tree-row" href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/sources/claude-cookbook-pr-review-crew.md"><span class="tree-name">claude-cookbook-pr-review-crew</span><span class="tree-desc">официальные cookbook'и «Unblocking Code Review» на Agent SDK и Managed Agents — конвейер find/prove/fix на демо-PR, вердикт о доказанности бага считает отдельный код, не модель; bubblewrap-jail, setting_sources=[] против PR, денежный потолок на весь прогон; PR как недоверенный ввод дословно тем же языком, что в CLAUDE.md этой вики</span></a>
       <div class="tree-rows">
+        <a class="tree-row" href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/sources/claude-code-changelog-snapshot-2026-12-16.md"><span class="tree-name">claude-code-changelog-snapshot-2026-12-16</span><span class="tree-desc">changelog Claude Code 2.1.347–348 (14–15.12.2026) — закрыта лазейка Bash allow-правил через xargs, та же проверка read-only Bash впервые распространена на Agent SDK-приложения и Claude Code GitHub Actions, MEMORY.md больше не обязательная инструкция, предупреждение о несработавшем управляемом хуке в claude -p</span><span class="badge-new">новое</span></a>
         <a class="tree-row" href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/sources/claude-code-changelog-snapshot-2026-12-07.md"><span class="tree-name">claude-code-changelog-snapshot-2026-12-07</span><span class="tree-desc">changelog Claude Code 2.1.337 (04.12.2026) — breaking для claude -p/SDK при непроверенном auto mode действии, скиллы могут выполняться в фоне по умолчанию (касается wiki-ingest/wiki-lint, проверка на практике неоднозначна)</span></a>
         <a class="tree-row" href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/sources/claude-code-changelog-snapshot-2026-12-13.md"><span class="tree-name">claude-code-changelog-snapshot-2026-12-13</span><span class="tree-desc">changelog Claude Code 2.1.345–346 (10–11.12.2026) — auto mode больше не слушает хуки скиллов/команд/субагентов (только settings/plugin, проверено на заборе самой вики), впервые ломающее для managed sandbox-настроек и bwrap/socat не из системных путей на Linux, песочница держит сам Claude Code read-only</span></a>
         <a class="tree-row" href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/sources/claude-code-changelog-snapshot-2026-12-10.md"><span class="tree-name">claude-code-changelog-snapshot-2026-12-10</span><span class="tree-desc">changelog Claude Code 2.1.339–341 (07–09.12.2026) — пять сужений дефолта прав агента подряд: сэндбокс не читает сохранённые логины, auto mode останавливает только свои процессы, подтверждение перед untrusted worktree, claude -p guard на чужой аккаунт, блокировка флагнутых MCP browser/simulator действий</span></a>
