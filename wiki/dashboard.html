@@ -342,14 +342,14 @@
     <div class="updated">
       <div class="pulse-row"><span class="pulse-dot"></span><span>автопополнение активно</span></div>
       <!-- DASHBOARD:UPDATED-LINE — обнови на дату сегодняшнего запуска и дату следующего (рутина «хвосты» ходит ежедневно в 08:00 по Алматы) -->
-      <div class="mono">обновлено 2026-12-20 (2 записи) · след. запуск 08:00 (12.21)</div>
+      <div class="mono">обновлено 2026-12-21 (1 запись) · след. запуск 08:00 (12.22)</div>
     </div>
   </header>
 
   <!-- DASHBOARD:STATS — пересчитай: страниц = все .md в wiki/{entities,concepts,sources,projects,synthesis} (find wiki/entities -name '*.md' | wc -l и т.д.); "новых за сутки" = число файлов, изменённых/созданных коммитами с сегодняшней датой (git log --since=midnight --name-only --diff-filter=AM -- wiki/) -->
   <div class="stats">
     <div class="stat"><span class="n">371</span><span class="l">страниц</span></div>
-    <div class="stat"><span class="n">2</span><span class="l">обновлено за сутки</span></div>
+    <div class="stat"><span class="n">5</span><span class="l">обновлено за сутки</span></div>
     <div class="stat"><span class="n">89</span><span class="l">entities</span></div>
     <div class="stat"><span class="n">49</span><span class="l">concepts</span></div>
     <div class="stat"><span class="n">213</span><span class="l">sources</span></div>
@@ -358,25 +358,18 @@
   <section>
     <div class="section-head">
       <h2>Новости за последние сутки</h2>
-      <span class="section-note">2 записи · 12.20 — воскресный прогон рутины хвостов: механический проход (41 просроченная дата) + сверка с сырьём vibecoding-full-workflow</span>
+      <span class="section-note">1 запись · 12.21 — допроверка двух пунктов бэклога из батча wiki/models/*, никогда не сверявшихся с первоисточником</span>
     </div>
     <!-- DASHBOARD:NEWS — замени карточки ниже записями из wiki/log.md, появившимися ПОСЛЕ даты в DASHBOARD:UPDATED-LINE (обычно это ровно сегодняшние; если прошлый прогон дашборд не обновил, возьми и пропущенные дни — иначе запись не покажется никогда, так и вышло 08-12). Один .news-card на запись: news-stamp = тип (news/ingest/project/query/decision/lint/config/practice; у записи news ссылка ведёт на страницу сводки wiki/news/novosti-YYYY-MM-DD.md), news-title = заголовок после "|", news-body = 1-2 предложения саммари текста записи, news-links = ссылки на упомянутые [[wiki-страницы]] в формате https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/<категория>/<slug>.md. Если новых записей нет — покажи одну карточку с news-stamp "тихо" и текстом "Сегодня новых материалов не добавлено — не нашлось ничего, что прошло бы порог качества." Обнови section-note (число записей и даты). Похожие по сути записи (формализация старых решений, дубли инбокса) можно объединять в одну карточку — дашборд читают глазами, не парсером. -->
     <div class="news-list">
 
       <article class="news-card">
         <span class="news-stamp">lint</span>
-        <div class="news-title">Сверка с сырьём: vibecoding-full-workflow — расхождений не найдено</div>
-        <div class="news-body">Первая сверка страницы с момента создания (07-07) — из первого батча вики, собрана из двух источников и трижды правилась автономной рутиной. Все десять шагов воркфлоу и оба дополнения (контекст-первый вход, сравнение с GSD/Superpowers) сверены построчно с транскриптами — точное или дословное совпадение по каждому пункту.</div>
+        <div class="news-title">Допроверка пунктов бэклога: qwen3-8-27b и bonsai-2 — первая содержательная сверка с ingest'а, расхождений нет</div>
+        <div class="news-body">Первые две из девяти никогда не допроверявшихся страниц батча <code>wiki/models/*</code> (мехпроход 12-20). HF заблокирован сетевым фильтром — qwen3-8-27b сверен через официальный github.com/QwenLM/Qwen3.8 + независимые технические источники, bonsai-2 — через официальный пресс-релиз PrismML (PR Newswire) + три независимых издания. Автор, базовая модель, лицензия и архитектура подтвердились без расхождений.</div>
         <div class="news-links">
-          <a href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/concepts/vibecoding-full-workflow.md">vibecoding-full-workflow</a>
-        </div>
-      </article>
-
-      <article class="news-card">
-        <span class="news-stamp">lint</span>
-        <div class="news-title">Механический проход: 41 просроченная «Актуально на» (+15), 21 закреплённый домен без изменений</div>
-        <div class="news-body">423 страницы, 62 находки, битых ссылок/сирот нет. Девять страниц пересекли порог впервые с создания — весь батч <code>wiki/models/*</code> плюс <code>practices/modeli</code> и <code>synthesis/obolochki-agentov-chto-berem</code>, ни разу не сверенные с первоисточником. Список занесён в бэклог, разберут по одной в будние дни.</div>
-        <div class="news-links">
+          <a href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/models/qwen3-8-27b.md">qwen3-8-27b</a>
+          <a href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/models/bonsai-2.md">bonsai-2</a>
           <a href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/gaps-backlog.md">gaps-backlog</a>
         </div>
       </article>
