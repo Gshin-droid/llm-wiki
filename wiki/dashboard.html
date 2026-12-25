@@ -342,7 +342,7 @@
     <div class="updated">
       <div class="pulse-row"><span class="pulse-dot"></span><span>автопополнение активно</span></div>
       <!-- DASHBOARD:UPDATED-LINE — обнови на дату сегодняшнего запуска и дату следующего (рутина «хвосты» ходит ежедневно в 08:00 по Алматы) -->
-      <div class="mono">обновлено 2026-12-25 (1 запись) · след. запуск 08:00 (12.26)</div>
+      <div class="mono">обновлено 2026-12-25 (2 записи) · след. запуск 08:00 (12.26)</div>
     </div>
   </header>
 
@@ -358,10 +358,20 @@
   <section>
     <div class="section-head">
       <h2>Новости за последние сутки</h2>
-      <span class="section-note">1 запись · 12.25 — допроверка nvidia-pair по первоисточнику (fallback-2): версия 1.0.23→1.2.1, лимит задач на узел закрыт официальным разделом «Scheduler Limitations»; попутно закрыт вопрос про фоновое исполнение Skill()</span>
+      <span class="section-note">2 записи · 12.25 — новости: запрет ЕС на нюдификацию/несогласованные дипфейки (действующее регулирование вне окна), Claude Code 2.1.355–358, Claude API Resumable Messages; допроверка nvidia-pair по первоисточнику (fallback-2): версия 1.0.23→1.2.1, лимит задач на узел закрыт официальным разделом «Scheduler Limitations»; попутно закрыт вопрос про фоновое исполнение Skill()</span>
     </div>
     <!-- DASHBOARD:NEWS — замени карточки ниже записями из wiki/log.md, появившимися ПОСЛЕ даты в DASHBOARD:UPDATED-LINE (обычно это ровно сегодняшние; если прошлый прогон дашборд не обновил, возьми и пропущенные дни — иначе запись не покажется никогда, так и вышло 08-12). Один .news-card на запись: news-stamp = тип (news/ingest/project/query/decision/lint/config/practice; у записи news ссылка ведёт на страницу сводки wiki/news/novosti-YYYY-MM-DD.md), news-title = заголовок после "|", news-body = 1-2 предложения саммари текста записи, news-links = ссылки на упомянутые [[wiki-страницы]] в формате https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/<категория>/<slug>.md. Если новых записей нет — покажи одну карточку с news-stamp "тихо" и текстом "Сегодня новых материалов не добавлено — не нашлось ничего, что прошло бы порог качества." Обнови section-note (число записей и даты). Похожие по сути записи (формализация старых решений, дубли инбокса) можно объединять в одну карточку — дашборд читают глазами, не парсером. -->
     <div class="news-list">
+
+      <article class="news-card">
+        <span class="news-stamp">news</span>
+        <div class="news-title">Сводка новостей: запрет ЕС на нюдификацию/дипфейки, Claude Code 2.1.355–358, Claude API Resumable Messages</div>
+        <div class="news-body">Окно 22.12–25.12.2026. Два пункта: (1) действующее регулирование вне окна — запрет ЕС AI Act на «нюдификацию» и несогласованные интимные дипфейки/CSAM (новые ст. 5(1)(ba)/(bb), в силе с 02.12.2026, в вики раньше не было, штраф до €35 млн/7% оборота); (2) Claude Code 2.1.355–358 — мелкие фиксы плюс Windows auto mode сам проверяет `rm` с нераскрытым путём, и Claude API (бета) — Resumable Messages (продолжение прерванного ответа с токена возобновления), Claude Tag API. Полный разбор (ярус 2) не делался — порог не пройден. Попутно в бэклог — пропуск Meta Muse Glimmer 1.5 (18.12, открытые веса, мимо всех сводок).</div>
+        <div class="news-links">
+          <a href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/news/novosti-2026-12-25.md">novosti-2026-12-25</a>
+          <a href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/gaps-backlog.md">gaps-backlog</a>
+        </div>
+      </article>
 
       <article class="news-card">
         <span class="news-stamp">lint</span>
