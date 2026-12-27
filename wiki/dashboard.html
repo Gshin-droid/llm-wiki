@@ -342,7 +342,7 @@
     <div class="updated">
       <div class="pulse-row"><span class="pulse-dot"></span><span>автопополнение активно</span></div>
       <!-- DASHBOARD:UPDATED-LINE — обнови на дату сегодняшнего запуска и дату следующего (рутина «хвосты» ходит ежедневно в 08:00 по Алматы) -->
-      <div class="mono">обновлено 2026-12-26 (1 запись) · след. запуск 08:00 (12.27)</div>
+      <div class="mono">обновлено 2026-12-27 (2 записи) · след. запуск 08:00 (12.28)</div>
     </div>
   </header>
 
@@ -358,17 +358,26 @@
   <section>
     <div class="section-head">
       <h2>Новости за последние сутки</h2>
-      <span class="section-note">1 запись · 12.26 — попытка закрыть Meta Muse Glimmer 1.5: четыре домена Meta заблокированы, кандидатный GitHub-репозиторий не подтверждён как официальный</span>
+      <span class="section-note">2 записи · 12.27 — воскресный прогон: механический проход (40 просроченных «Актуально на», +5) и сверка с сырьём verification-three-levels (расхождений не найдено)</span>
     </div>
     <!-- DASHBOARD:NEWS — замени карточки ниже записями из wiki/log.md, появившимися ПОСЛЕ даты в DASHBOARD:UPDATED-LINE (обычно это ровно сегодняшние; если прошлый прогон дашборд не обновил, возьми и пропущенные дни — иначе запись не покажется никогда, так и вышло 08-12). Один .news-card на запись: news-stamp = тип (news/ingest/project/query/decision/lint/config/practice; у записи news ссылка ведёт на страницу сводки wiki/news/novosti-YYYY-MM-DD.md), news-title = заголовок после "|", news-body = 1-2 предложения саммари текста записи, news-links = ссылки на упомянутые [[wiki-страницы]] в формате https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/<категория>/<slug>.md. Если новых записей нет — покажи одну карточку с news-stamp "тихо" и текстом "Сегодня новых материалов не добавлено — не нашлось ничего, что прошло бы порог качества." Обнови section-note (число записей и даты). Похожие по сути записи (формализация старых решений, дубли инбокса) можно объединять в одну карточку — дашборд читают глазами, не парсером. -->
     <div class="news-list">
 
       <article class="news-card">
         <span class="news-stamp">lint</span>
-        <div class="news-title">Попытка закрыть Meta Muse Glimmer 1.5 — домены Meta заблокированы, кандидатный репозиторий не подтверждён как официальный</div>
-        <div class="news-body">Единственный «не начато» пункт бэклога на сегодня. Четыре официальных домена Meta (research.meta.ai, huggingface.co, ai.meta.com, developer.meta.com) дали ENOTFOUND. Найденный поиском github.com/meta-models/muse-inference читается напрямую и выглядит подробным и непротиворечивым, но сама организация не несёт значка Verified и ссылки на meta.com — решено не брать его как первоисточник вики, пункт остаётся открытым.</div>
+        <div class="news-title">Воскресный мехпроход: 40 просроченных «Актуально на» (+5), без новых блокировок</div>
+        <div class="news-body">lint_wiki.py по 430 страницам — битых ссылок и сирот нет. Пять новых просрочек — все повторное истечение порога у уже допроверенных страниц (letta, material-3-expressive, ponytail, gstack, inspo). Список занесён в бэклог, разбор по первоисточникам — в будние дни.</div>
         <div class="news-links">
           <a href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/gaps-backlog.md">gaps-backlog</a>
+        </div>
+      </article>
+
+      <article class="news-card">
+        <span class="news-stamp">lint</span>
+        <div class="news-title">Сверка с сырьём: verification-three-levels — расхождений не найдено</div>
+        <div class="news-body">Самая правленная, ни разу не сверявшаяся страница (17 источников, 14 автономных дополнений). Против raw-файлов четырёх самых нагруженных источников — базовое определение трёх уровней плюс три источника с числами — все цитаты и цифры совпали дословно.</div>
+        <div class="news-links">
+          <a href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/concepts/verification-three-levels.md">verification-three-levels</a>
         </div>
       </article>
 
