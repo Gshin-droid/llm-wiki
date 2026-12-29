@@ -342,14 +342,14 @@
     <div class="updated">
       <div class="pulse-row"><span class="pulse-dot"></span><span>автопополнение активно</span></div>
       <!-- DASHBOARD:UPDATED-LINE — обнови на дату сегодняшнего запуска и дату следующего (рутина «хвосты» ходит ежедневно в 08:00 по Алматы) -->
-      <div class="mono">обновлено 2026-12-28 (22 файла) · след. запуск 08:00 (12.29)</div>
+      <div class="mono">обновлено 2026-12-29 (5 файлов) · след. запуск 08:00 (12.30)</div>
     </div>
   </header>
 
   <!-- DASHBOARD:STATS — пересчитай: страниц = все .md в wiki/{entities,concepts,sources,projects,synthesis} (find wiki/entities -name '*.md' | wc -l и т.д.); "новых за сутки" = число файлов, изменённых/созданных коммитами с сегодняшней датой (git log --since=midnight --name-only --diff-filter=AM -- wiki/) -->
   <div class="stats">
     <div class="stat"><span class="n">380</span><span class="l">страниц</span></div>
-    <div class="stat"><span class="n">22</span><span class="l">обновлено за сутки</span></div>
+    <div class="stat"><span class="n">5</span><span class="l">обновлено за сутки</span></div>
     <div class="stat"><span class="n">90</span><span class="l">entities</span></div>
     <div class="stat"><span class="n">50</span><span class="l">concepts</span></div>
     <div class="stat"><span class="n">220</span><span class="l">sources</span></div>
@@ -358,108 +358,18 @@
   <section>
     <div class="section-head">
       <h2>Новости за последние сутки</h2>
-      <span class="section-note">11 записей · 12.28 — тихий прогон новостей (окно 25–28.12), допроверка mattpocock-skills, разбор инбокса (голос, карта кода, mcpfs, Context Mode, Unhobbling, Gemini Helium/Bob/Sculta, 5 дублей), рутина практик (Opus 5.6 prompting-гайд, демо-защита pr-review-crew)</span>
+      <span class="section-note">1 запись · 12.29 — допроверка google-ax/agent-substrate (v0.4.0, AX Studio, Gateway) и бухгалтерская правка бэклога</span>
     </div>
     <!-- DASHBOARD:NEWS — замени карточки ниже записями из wiki/log.md, появившимися ПОСЛЕ даты в DASHBOARD:UPDATED-LINE (обычно это ровно сегодняшние; если прошлый прогон дашборд не обновил, возьми и пропущенные дни — иначе запись не покажется никогда, так и вышло 08-12). Один .news-card на запись: news-stamp = тип (news/ingest/project/query/decision/lint/config/practice; у записи news ссылка ведёт на страницу сводки wiki/news/novosti-YYYY-MM-DD.md), news-title = заголовок после "|", news-body = 1-2 предложения саммари текста записи, news-links = ссылки на упомянутые [[wiki-страницы]] в формате https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/<категория>/<slug>.md. Если новых записей нет — покажи одну карточку с news-stamp "тихо" и текстом "Сегодня новых материалов не добавлено — не нашлось ничего, что прошло бы порог качества." Обнови section-note (число записей и даты). Похожие по сути записи (формализация старых решений, дубли инбокса) можно объединять в одну карточку — дашборд читают глазами, не парсером. -->
     <div class="news-list">
 
       <article class="news-card">
-        <span class="news-stamp">news</span>
-        <div class="news-title">Рутина новостей: тихо — окно 25–28.12 не прошло критерий</div>
-        <div class="news-body">Широкий поиск по моделям крупных поставщиков, регулированию КЗ/РФ/ЕС/США, доступности по странам, уязвимостям и инструментам разработки ничего не нашёл: Grok 4.8 не вышла (25.12 — анонс намерения, не факт релиза), GPT-Ada/GPT-6.2 Cyber и новый тариф Mistral Le Chat Max вне окна и уже отклонены, новые законы США (California AB 853, NY Stop Deepfakes) вступают в силу только в 2027. Страница сводки не создана.</div>
-      </article>
-
-      <article class="news-card">
         <span class="news-stamp">lint</span>
-        <div class="news-title">Допроверка mattpocock-skills — найден in-progress-скилл ea с тем же вики-паттерном</div>
-        <div class="news-body">Версия пакета 1.3.1→1.3.2, звёзды 281,3k→358,7k. Неопубликованный скилл chief-of-staff/ea держит память агента в вики с операциями Ingest/Query/Lint и правилом «write history, not the present» (якорь на коммит, superseded вместо удаления) — четвёртое независимое схождение к архитектуре этой вики после Карпати/Google OKF/cookbook Dreaming.</div>
+        <div class="news-title">Допроверка google-ax/agent-substrate — v0.4.0, AX Studio, Gateway подтверждён и расширен</div>
+        <div class="news-body">Релиз v0.3.1→v0.4.0 (CLI ax apply→ax create, но README само признаёт, что переименование обогнало релиз); новый компаньон AX Studio; Gateway теперь явно подставляет учётные данные так, что агент их не видит — тот же приём прокси-инъекции ключа, что в сетевых секретах этой сессии; звёзды ax 14,8k→15,4k, substrate 7,4k→9,4k. Попутно — бухгалтерская правка: Zep-бенчмарк в бэклоге трижды ошибочно числился неначатым, хотя закрыт тем же днём (08-07), что заведён пункт.</div>
         <div class="news-links">
-          <a href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/entities/mattpocock-skills.md">mattpocock-skills</a>
-          <a href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/concepts/persistent-wiki-pattern.md">persistent-wiki-pattern</a>
-        </div>
-      </article>
-
-      <article class="news-card">
-        <span class="news-stamp">ingest</span>
-        <div class="news-title">Голосовые инструменты: 4 наводки инбокса — GigaAM-v4 в пробу, остальное не берём</div>
-        <div class="news-body">GigaAM дополнена — версия v4, решение: замер против v3 на своём материале, до него ничего не менять. Qwen3-TTS (дообучение под знак ударения, 96% против 17% у исходной) — участник будущей пробы озвучки. Mimvox (клон голоса) и облачный Gemini Transcribe — не берём: закрытая лицензия/платная работа и только облако.</div>
-        <div class="news-links">
-          <a href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/entities/gigaam.md">gigaam</a>
-        </div>
-      </article>
-
-      <article class="news-card">
-        <span class="news-stamp">ingest</span>
-        <div class="news-title">Карта кода для агента: SpannerCG и codebase-memory-mcp — граф не берём</div>
-        <div class="news-body">Два независимых замера экономии токенов не подтвердили пользу графа зависимостей через MCP. Pyright включаем своим плагином без сообщений об ошибках; сторонний TypeScript-сервер не ставим — исполняет tsserver.js из открытой папки, подтверждено приманкой в контейнере.</div>
-        <div class="news-links">
-          <a href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/sources/codebase-memory-mcp-karta-koda.md">codebase-memory-mcp-karta-koda</a>
-          <a href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/entities/graphify.md">graphify</a>
-        </div>
-      </article>
-
-      <article class="news-card">
-        <span class="news-stamp">ingest</span>
-        <div class="news-title">mcpfs — MCP-серверы в виде файлов: не берём</div>
-        <div class="news-body">README, четыре обсуждения, замер dvnc.dev и документация Claude Code прочитаны. Инструмент идёт мимо сторожей вики; вместо него — выключить неиспользуемые плагины.</div>
-        <div class="news-links">
-          <a href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/sources/mcpfs-mcp-kak-fayly.md">mcpfs-mcp-kak-fayly</a>
-          <a href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/concepts/mcp-model-context-protocol.md">mcp-model-context-protocol</a>
-        </div>
-      </article>
-
-      <article class="news-card">
-        <span class="news-stamp">ingest</span>
-        <div class="news-title">Context Mode — плагин против шумного вывода: не берём, берём правило</div>
-        <div class="news-body">README v2.2.25 и два независимых замера прочитаны: шумных выводов по ним 0–0,1%. Плагин не берём — его инструмент идёт мимо сторожей; правило «длинный вывод — в файл» действует уже сейчас, свой хук на updatedToolOutput — когда доля вырастет до 10%.</div>
-        <div class="news-links">
-          <a href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/sources/context-mode-plagin.md">context-mode-plagin</a>
-          <a href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/concepts/claude-api-cost-optimization.md">claude-api-cost-optimization</a>
-        </div>
-      </article>
-
-      <article class="news-card">
-        <span class="news-stamp">ingest</span>
-        <div class="news-title">Unhobbling Agent Harnesses — лишние проверки и жёсткие роли стоят денег без прироста качества</div>
-        <div class="news-body">Разбор двух статей claude.dev (учебный стенд, цифры иллюстративные). Решение пользователя: прогнать /doctor prompt-audit на своих правилах, правки — после обсуждения. Поправка к наводкам: статья не против субагентов.</div>
-        <div class="news-links">
-          <a href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/sources/unhobbling-agent-harnesses.md">unhobbling-agent-harnesses</a>
-        </div>
-      </article>
-
-      <article class="news-card">
-        <span class="news-stamp">ingest</span>
-        <div class="news-title">Gemini Helium, Bob и Sculta — итоги своих проб</div>
-        <div class="news-body">Из статьи Google о Helium взята только дата (18.12), остальное — своя проба, строка в modeli. Новая страница bob-sculta-3d — итог пробы лёгкого 3D-движка Bob против Blender.</div>
-        <div class="news-links">
-          <a href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/practices/modeli.md">modeli</a>
-          <a href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/entities/bob-sculta-3d.md">bob-sculta-3d</a>
-        </div>
-      </article>
-
-      <article class="news-card">
-        <span class="news-stamp">ingest</span>
-        <div class="news-title">5 дублей инбокса — уже разобранные материалы</div>
-        <div class="news-body">always-on agents, мастер-класс Managed Agents (тот же ролик, что уже разобранный клип), поле allowed_callers, Explore на основной модели и Message Threads в Claude Code (токенов не экономит) — все дублируют уже разобранные материалы, отдельных страниц не заведено.</div>
-      </article>
-
-      <article class="news-card">
-        <span class="news-stamp">practice</span>
-        <div class="news-title">Opus 5.6 — официальный prompting-гайд для своих вызовов API, не для Claude Code</div>
-        <div class="news-body">Рутина практик: десять промпт-приёмов с измеренным Anthropic эффектом (effort пересчитывать заново при смене версии модели, часовой кэш −20–25% на командах дольше 5 минут, резерв max_tokens≥16000 на саммари compaction, апдейты по ходу, меньше лишних пауз, визуальная полировка). Дополнение к уже разобранному факту выхода модели, не новая страница.</div>
-        <div class="news-links">
-          <a href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/sources/claude-opus-5-6-sonnet-5-6-launch.md">claude-opus-5-6-sonnet-5-6-launch</a>
-          <a href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/concepts/claude-api-cost-optimization.md">claude-api-cost-optimization</a>
-        </div>
-      </article>
-
-      <article class="news-card">
-        <span class="news-stamp">practice</span>
-        <div class="news-title">claude-cookbooks: PR review crew сам назвал свою защиту демо-уровнем</div>
-        <div class="news-body">Коммит 15.12 к уже разобранному pr-review-crew: обе версии рецепта прямо пишут, что их песочница — демо, недостаточная для недоверенных PR, полное приложение claude-quickstarts/pr-review-crew закрывает больше путей побега. Попутно — тихая смена поведения CLAUDE_CODE_AUTO_MODE_SERVER=0 без записи в changelog.</div>
-        <div class="news-links">
-          <a href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/sources/claude-cookbook-pr-review-crew.md">claude-cookbook-pr-review-crew</a>
-          <a href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/concepts/ai-security-by-design.md">ai-security-by-design</a>
+          <a href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/entities/google-ax.md">google-ax</a>
+          <a href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/sources/google-ax-agent-runtime.md">google-ax-agent-runtime</a>
         </div>
       </article>
 
@@ -553,7 +463,7 @@
         <a class="tree-row" href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/entities/cloudflare-tunnel.md"><span class="tree-name">cloudflare-tunnel</span><span class="tree-desc">публичный HTTPS-адрес локальному серверу одной командой; только для разработки, 200 запросов, без SSE</span></a>
         <a class="tree-row" href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/entities/m3e-canvas.md"><span class="tree-name">m3e-canvas</span><span class="tree-desc">макет мышью в браузере, на выходе промпт для агента-кодера (MIT); допроверка 11-14 — без расхождений, звёзды 8к+→10,3к, форки 1,1к, найдена необязательная ИИ-помощь по своему ключу и ссылка-макет, которую может достроить агент</span></a>
         <a class="tree-row" href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/entities/material-3-expressive.md"><span class="tree-name">material-3-expressive</span><span class="tree-desc">дизайн-система Google с Android 16; полностью реализована в Jetpack Compose; допроверка 11-21 — в React Native Button вышел в 6.0.0-alpha.2, Appbar смёрджен в main (ждёт 6.0.0-beta.0), остальные видимые компоненты всё ещё открытыми PR</span></a>
-        <a class="tree-row" href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/entities/google-ax.md"><span class="tree-name">google-ax</span><span class="tree-desc">открытая среда выполнения агентов поверх Kubernetes (Apache 2.0, v0.3.1): контрольные точки состояния, сетевой allowlist как несущий примитив; 11-18 — звёзды выросли вдвое (6,6к→14,8к), Agent Substrate (7,4к★) называет Claude Code среди совместимых со своими песочницами фреймворков; 09-26 — Agent Substrate (обязательная нижележащая среда) отдельный открытый проект, не org Google, сам pre-1.0</span></a>
+        <a class="tree-row" href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/entities/google-ax.md"><span class="tree-name">google-ax</span><span class="tree-desc">открытая среда выполнения агентов поверх Kubernetes (Apache 2.0, v0.4.0): контрольные точки состояния, сетевой allowlist как несущий примитив; 12-29 — релиз v0.4.0 (CLI ax apply→ax create, релиз отстал от доки), AX Studio, Gateway подтверждён и расширен (инъекция учётных данных без доступа агента), звёзды 14,8к→15,4к/Substrate 7,4к→9,4к; 11-18 — звёзды выросли вдвое (6,6к→14,8к); 09-26 — Agent Substrate (обязательная нижележащая среда) отдельный открытый проект, не org Google, сам pre-1.0</span></a>
         <a class="tree-row" href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/entities/impeccable.md"><span class="tree-name">impeccable</span><span class="tree-desc">дизайнерские команды для агента (polish, distill, bolder) + хуки + скачиваемый движок; 10-10 — запрос roll и SessionStart-хук прочитаны: без кода и путей, хук сети не касается; 12-18 — новый облачный аккаунт Pro/Team с согласием по пяти видам данных (DESIGN.md/критики/скриншоты localhost/прототипы/статус машины), выключенным по умолчанию и не включаемым автоматически агентом/CI; старая телеметрия без изменений</span></a>
         <a class="tree-row" href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/entities/whiteboard-devfast.md"><span class="tree-name">whiteboard-devfast</span><span class="tree-desc">агент рисует схемы своей работы и журнал решений со ссылками в код; не используется — счётчик свежести снят 11-06 (решение «не ставим» было принято 29.09, маркера статуса не было)</span></a>
         <a class="tree-row" href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/entities/clm-8b.md"><span class="tree-name">clm-8b</span><span class="tree-desc">четвёртая модель решений: раздельные векторы ситуации и вариантов, кэш; не ставим, Laya легче; 11-10 — допроверка: эндпоинт /v1/rank, двухступенчатый сервис, лимит 2048 токенов, звёзды 2,3к→3,2к</span></a>
@@ -792,7 +702,7 @@
         <a class="tree-row" href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/sources/cloudflare-quick-tunnel.md"><span class="tree-name">cloudflare-quick-tunnel</span><span class="tree-desc">пять ограничений быстрого туннеля, которых нет в популярной однострочной подсказке</span></a>
         <a class="tree-row" href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/sources/m3e-canvas-prompt-generator.md"><span class="tree-name">m3e-canvas-prompt-generator</span><span class="tree-desc">инструмент, производящий референс вместо ТЗ прозой; словарь макета тянет за собой стек</span></a>
         <a class="tree-row" href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/sources/habr-deepseek-harness-plugins.md"><span class="tree-name">habr-deepseek-harness-plugins</span><span class="tree-desc">эксплуатация dsh: профили как стопка слоёв, четыре режима запуска, песочница fail-closed; два утверждения статьи из пяти искажены; 09-26 — goal-состояние и workflow допроверены по первоисточнику, цепочка FrameFactory осталась непроверенной</span></a>
-        <a class="tree-row" href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/sources/google-ax-agent-runtime.md"><span class="tree-name">google-ax-agent-runtime</span><span class="tree-desc">агент как отдельный род нагрузки: четыре примитива Google и suspend/resume; берём идеи, а не инструмент; 11-18 — релиз v0.3.1, звёзды ×2.2, механика планировщика Substrate, список совместимых фреймворков включает Claude Code; 09-26 — Agent Substrate допроверен: отдельный проект, не org Google, обязателен</span></a>
+        <a class="tree-row" href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/sources/google-ax-agent-runtime.md"><span class="tree-name">google-ax-agent-runtime</span><span class="tree-desc">агент как отдельный род нагрузки: четыре примитива Google и suspend/resume; берём идеи, а не инструмент; 12-29 — v0.4.0 (CLI переименован раньше релиза), AX Studio, Gateway расширен инъекцией учётных данных, Workspace теперь явно включает MCP/skill-пакеты; 11-18 — релиз v0.3.1, звёзды ×2.2, механика планировщика Substrate; 09-26 — Agent Substrate допроверен: отдельный проект, не org Google, обязателен</span></a>
         <a class="tree-row" href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/sources/jev-ecosystem-projects.md"><span class="tree-name">jev-ecosystem-projects</span><span class="tree-desc">каталог применений модели решений: 20 проектов, четыре из них — обвязка для агентов-кодеров, три реализуют уже записанные у нас правила; 09-24 — исходник Canny прочитан; 10-15 — исходник fast-jev-compaction прочитан, не устанавливается</span></a>
         <a class="tree-row" href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/sources/laya-jev-lab-measurements.md"><span class="tree-name">laya-jev-lab-measurements</span><span class="tree-desc">единственный независимый замер моделей типизированных решений: локальная против облачной, каскад, чеклист пригодности задачи, два отозванных автором вывода</span></a>
         <a class="tree-row" href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/sources/openjev-verdict-2-repo-review.md"><span class="tree-name">openjev-verdict-2-repo-review</span><span class="tree-desc">репозиторий openJev-verdict-2.0 по первоисточнику: заявленное превосходство над laya/jev-typesafe авторское, не независимое; установлено происхождение цифры «151M»; 10-02 — RLCD без первоисточника; 10-14 — лицензия/запуск/языки/набор данных закрыты, лид «языки не указаны» закрыт отрицательно</span></a>
