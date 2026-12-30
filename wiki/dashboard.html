@@ -342,14 +342,14 @@
     <div class="updated">
       <div class="pulse-row"><span class="pulse-dot"></span><span>автопополнение активно</span></div>
       <!-- DASHBOARD:UPDATED-LINE — обнови на дату сегодняшнего запуска и дату следующего (рутина «хвосты» ходит ежедневно в 08:00 по Алматы) -->
-      <div class="mono">обновлено 2026-12-29 (5 файлов) · след. запуск 08:00 (12.30)</div>
+      <div class="mono">обновлено 2026-12-30 (4 файла) · след. запуск 08:00 (12.31)</div>
     </div>
   </header>
 
   <!-- DASHBOARD:STATS — пересчитай: страниц = все .md в wiki/{entities,concepts,sources,projects,synthesis} (find wiki/entities -name '*.md' | wc -l и т.д.); "новых за сутки" = число файлов, изменённых/созданных коммитами с сегодняшней датой (git log --since=midnight --name-only --diff-filter=AM -- wiki/) -->
   <div class="stats">
     <div class="stat"><span class="n">380</span><span class="l">страниц</span></div>
-    <div class="stat"><span class="n">5</span><span class="l">обновлено за сутки</span></div>
+    <div class="stat"><span class="n">4</span><span class="l">обновлено за сутки</span></div>
     <div class="stat"><span class="n">90</span><span class="l">entities</span></div>
     <div class="stat"><span class="n">50</span><span class="l">concepts</span></div>
     <div class="stat"><span class="n">220</span><span class="l">sources</span></div>
@@ -358,18 +358,17 @@
   <section>
     <div class="section-head">
       <h2>Новости за последние сутки</h2>
-      <span class="section-note">1 запись · 12.29 — допроверка google-ax/agent-substrate (v0.4.0, AX Studio, Gateway) и бухгалтерская правка бэклога</span>
+      <span class="section-note">1 запись · 12.30 — допроверка claude-artifacts (тариф Ultra, /design-sync, лимит 16→23 MiB)</span>
     </div>
     <!-- DASHBOARD:NEWS — замени карточки ниже записями из wiki/log.md, появившимися ПОСЛЕ даты в DASHBOARD:UPDATED-LINE (обычно это ровно сегодняшние; если прошлый прогон дашборд не обновил, возьми и пропущенные дни — иначе запись не покажется никогда, так и вышло 08-12). Один .news-card на запись: news-stamp = тип (news/ingest/project/query/decision/lint/config/practice; у записи news ссылка ведёт на страницу сводки wiki/news/novosti-YYYY-MM-DD.md), news-title = заголовок после "|", news-body = 1-2 предложения саммари текста записи, news-links = ссылки на упомянутые [[wiki-страницы]] в формате https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/<категория>/<slug>.md. Если новых записей нет — покажи одну карточку с news-stamp "тихо" и текстом "Сегодня новых материалов не добавлено — не нашлось ничего, что прошло бы порог качества." Обнови section-note (число записей и даты). Похожие по сути записи (формализация старых решений, дубли инбокса) можно объединять в одну карточку — дашборд читают глазами, не парсером. -->
     <div class="news-list">
 
       <article class="news-card">
         <span class="news-stamp">lint</span>
-        <div class="news-title">Допроверка google-ax/agent-substrate — v0.4.0, AX Studio, Gateway подтверждён и расширен</div>
-        <div class="news-body">Релиз v0.3.1→v0.4.0 (CLI ax apply→ax create, но README само признаёт, что переименование обогнало релиз); новый компаньон AX Studio; Gateway теперь явно подставляет учётные данные так, что агент их не видит — тот же приём прокси-инъекции ключа, что в сетевых секретах этой сессии; звёзды ax 14,8k→15,4k, substrate 7,4k→9,4k. Попутно — бухгалтерская правка: Zep-бенчмарк в бэклоге трижды ошибочно числился неначатым, хотя закрыт тем же днём (08-07), что заведён пункт.</div>
+        <div class="news-title">Допроверка claude-artifacts — тариф Ultra, /design-sync, лимит размера 16→23 MiB</div>
+        <div class="news-body">Официальная документация прочитана заново (67 дней с прошлой сверки): новый тариф Ultra, шаринг через общую папку, разрешение конфликта версий при совместной правке, совершенно новая команда /design-sync (публикация React-компонентов репозитория как Design System artifact), шаблоны Sheets/Whiteboards/Data, лимит размера страницы поднят 16→23 MiB (v2.1.348+), шестой CDN-хост Plotly. Путь Compliance API apps/code/... подтверждён повторно — закрывает «Противоречие» от 10-24.</div>
         <div class="news-links">
-          <a href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/entities/google-ax.md">google-ax</a>
-          <a href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/sources/google-ax-agent-runtime.md">google-ax-agent-runtime</a>
+          <a href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/concepts/claude-artifacts.md">claude-artifacts</a>
         </div>
       </article>
 
@@ -517,7 +516,7 @@
         <a class="tree-row" href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/concepts/agentic-sdlc-frameworks.md"><span class="tree-name">agentic-sdlc-frameworks</span><span class="tree-desc">GSD и Superpowers: агентские фреймворки, автоматизирующие весь SDLC</span></a>
         <a class="tree-row" href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/concepts/claude-desktop-automation-modes.md"><span class="tree-name">claude-desktop-automation-modes</span><span class="tree-desc">четыре способа автоматизации через Claude Desktop: Cowork Scheduler, Routines, /loop; 11-23 — официальная таксономия цикла по триггеру/условию остановки (turn-based/goal-based/time-based/proactive) — три рутины этой вики буквально proactive loop</span></a>
         <a class="tree-row" href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/concepts/cloud-computing-fundamentals.md"><span class="tree-name">cloud-computing-fundamentals</span><span class="tree-desc">основы облачных вычислений: NIST-определение, IaaS/PaaS/FaaS/SaaS, специфика РФ</span></a>
-        <a class="tree-row" href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/concepts/claude-artifacts.md"><span class="tree-name">claude-artifacts</span><span class="tree-desc">живые интерактивные страницы из сессии Claude Code: публикация, шаринг, MCP-коннекторы зрителя; допроверка 10-24 — два противоречия с 09-05 (публичный шаринг коннекторов на деле разрешён, путь Compliance API сменился), плюс Remote Control, скачивание файла, шаблоны Slides/Design/Docs</span></a>
+        <a class="tree-row" href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/concepts/claude-artifacts.md"><span class="tree-name">claude-artifacts</span><span class="tree-desc">живые интерактивные страницы из сессии Claude Code: публикация, шаринг, MCP-коннекторы зрителя; допроверка 12-30 — тариф Ultra, шаринг через общую папку, новая команда /design-sync (Design System artifact из React-компонентов репозитория), лимит размера 16→23 MiB, шестой CDN-хост Plotly, путь Compliance API apps/code/... подтверждён повторно; 10-24 — два противоречия с 09-05 (публичный шаринг коннекторов на деле разрешён, путь Compliance API сменился), плюс Remote Control, скачивание файла, шаблоны Slides/Design/Docs</span></a>
         <a class="tree-row" href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/concepts/verification-three-levels.md"><span class="tree-name">verification-three-levels</span><span class="tree-desc">лестница проверок агента: инварианты в коде, замеры на эталонах, человек; 12-10 — cookbook agent security review: структурные правила/regex-правила/LLM-ревьюер как три слоя лестницы на одном пайплайне; 11-19 — «тест, подыгрывающий коду»; 11-04 — хуки Agent SDK: `onFailure: "block"` переводит сбой проверяющего хука из fail-open в fail-closed; 10-15 — третий пример тихого сбоя Dynamic Workflows; 10-19 — продакшн-трассы (OpenTelemetry) как непрерывный вход второго уровня; 12-14 — cookbook PR review crew: `proof_rule`/`fix_rule` как уровень 1, применённый к целому конвейеру, модель в вердикте не участвует вовсе</span></a>
         <a class="tree-row" href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/concepts/agent-harness.md"><span class="tree-name">agent-harness</span><span class="tree-desc">обвязка между моделью и работой: агент = модель + харнес, восемь частей, пять болей, внутренний и внешний харнес</span></a>
         <a class="tree-row" href="https://github.com/Gshin-droid/llm-wiki/blob/main/wiki/concepts/spatiotemporal-composability.md"><span class="tree-name">spatiotemporal-composability</span><span class="tree-desc">обратимые компоненты: почему свод правил умеет только расти и что даёт возможность снять плагин без следа</span></a>
